@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 5: Entrada y salida de datos · Programación en Java desde cero</title>
+<style>
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark){
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+
+
+:root{--bg:#fff;--fg:#1f2430;--muted:#5c6370;--accent:#c2410c;--line:#e5e7eb;--side:#faf7f2;
+--code-bg:#f6f8fa;--code-fg:#1f2430;--inline:#f1ece4;}
+@media (prefers-color-scheme: dark){:root{--bg:#16181d;--fg:#e6e6e6;--muted:#9aa3b2;--accent:#fb923c;
+--line:#2c313a;--side:#1b1e24;--code-bg:#1f2229;--code-fg:#e6e6e6;--inline:#2a2e37;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+display:flex;min-height:100vh}
+nav.lateral{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:1.2rem 1rem;
+position:sticky;top:0;height:100vh;overflow-y:auto;font-size:.9rem;line-height:1.4}
+nav.lateral h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .4rem}
+nav.lateral a{color:var(--fg);text-decoration:none;display:block;padding:.28rem .5rem;border-radius:6px}
+nav.lateral a:hover{background:var(--inline)}
+nav.lateral a.actual{background:var(--accent);color:#fff;font-weight:600}
+nav.lateral .sub a{font-size:.82rem;color:var(--muted);padding:.12rem .5rem .12rem 1.4rem}
+nav.lateral .inicio{font-weight:700;font-size:1rem;margin-bottom:.3rem}
+main{flex:1;min-width:0;padding:2.5rem 3rem 4rem}
+article{max-width:820px;margin:0 auto}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 1.4rem;border-bottom:3px solid var(--accent);padding-bottom:.5rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.18rem;margin:1.8rem 0 .5rem;color:var(--accent)}
+h4{margin:1.4rem 0 .4rem}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent)}
+code{font:.88em/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--inline);padding:.1em .35em;border-radius:4px}
+.codehilite{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;overflow-x:auto}
+.codehilite pre{margin:0;line-height:1.5}
+.codehilite code{background:none;padding:0;font-size:.88rem}
+table{border-collapse:collapse;margin:1.2rem 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+th{background:var(--side)}
+blockquote{margin:1.3rem 0;padding:.7rem 1.1rem;border-left:5px solid var(--muted);background:var(--side);border-radius:0 8px 8px 0}
+blockquote p{margin:.4rem 0}blockquote ul{margin:.3rem 0}
+blockquote.objetivos{border-color:#2563eb}
+blockquote.importante{border-color:#7c3aed}
+blockquote.consejo{border-color:#16a34a}
+blockquote.ojo{border-color:#dc2626}
+blockquote.ampliacion{border-color:#0891b2;border-style:dashed}
+blockquote.piensa{border-color:#d97706}
+details{margin:.5rem 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
+.pie{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.pie a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;max-width:48%}
+.pie a:hover{border-color:var(--accent)}
+.pie small{display:block;color:var(--muted)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1rem 0 2rem}
+.tarjeta{display:block;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--fg);background:var(--side)}
+.tarjeta:hover{border-color:var(--accent)}
+.tarjeta b{display:block;color:var(--accent)}
+.tarjeta span{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){body{display:block}nav.lateral{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+main{padding:1.5rem 1.1rem 3rem}}
+@media print{nav.lateral,.pie{display:none}main{padding:0}}
+
+</style>
+</head>
+<body>
+<nav class="lateral"><a class="inicio" href="../../index.html">📚 Programación en Java desde cero</a>
+<h2>Parte 1 · Fundamentos de programación</h2>
+<a href="../../parte-1-fundamentos/01-pensar-como-programador/teoria.html">Tema 1: Pensar como un programador</a>
+<a href="../../parte-1-fundamentos/02-primer-programa/teoria.html">Tema 2: Tu primer programa en Java</a>
+<a href="../../parte-1-fundamentos/03-variables-y-tipos/teoria.html">Tema 3: Variables y tipos de datos</a>
+<a href="../../parte-1-fundamentos/04-operadores-y-expresiones/teoria.html">Tema 4: Operadores y expresiones</a>
+<a class="actual" href="../../parte-1-fundamentos/05-entrada-y-salida/teoria.html">Tema 5: Entrada y salida de datos</a>
+<div class="sub">
+<a href="#salida-por-pantalla">Salida por pantalla</a>
+<a href="#entrada-por-teclado-scanner">Entrada por teclado: Scanner</a>
+<a href="#salida-de-error">Salida de error</a>
+<a href="#redireccion-desde-la-terminal">Redirección desde la terminal</a>
+<a href="#ejemplo-completo-factura-sencilla">Ejemplo completo: factura sencilla</a>
+<a href="#resumen">Resumen</a>
+<a href="#ejercicios">Ejercicios</a>
+</div>
+<a href="../../parte-1-fundamentos/06-condicionales/teoria.html">Tema 6: Condicionales</a>
+<a href="../../parte-1-fundamentos/07-bucles/teoria.html">Tema 7: Bucles</a>
+<a href="../../parte-1-fundamentos/08-metodos/teoria.html">Tema 8: Métodos</a>
+<a href="../../parte-1-fundamentos/09-arrays/teoria.html">Tema 9: Arrays y matrices</a>
+<a href="../../parte-1-fundamentos/10-strings/teoria.html">Tema 10: Cadenas de texto (String)</a>
+<a href="../../parte-1-fundamentos/11-listas/teoria.html">Tema 11: Listas dinámicas (ArrayList)</a>
+<a href="../../parte-1-fundamentos/12-enumerados/teoria.html">Tema 12: Enumerados (enum)</a>
+<a href="../../parte-1-fundamentos/13-errores-y-excepciones/teoria.html">Tema 13: Errores y excepciones</a>
+<a href="../../parte-1-fundamentos/14-ficheros/teoria.html">Tema 14: Ficheros de texto</a>
+<a href="../../parte-1-fundamentos/15-depurar-y-probar/teoria.html">Tema 15: Depurar, probar y resolver problemas</a>
+<h2>Parte 2 · Programación orientada a objetos</h2>
+<a href="../../parte-2-poo/16-clases-y-objetos/teoria.html">Tema 16: Clases y objetos</a>
+<a href="../../parte-2-poo/17-encapsulacion-y-constructores/teoria.html">Tema 17: Encapsulación y constructores</a>
+<a href="../../parte-2-poo/18-static-y-metodos-de-objeto/teoria.html">Tema 18: Miembros static, toString y equals</a>
+<a href="../../parte-2-poo/19-relaciones-entre-clases/teoria.html">Tema 19: Relaciones entre clases</a>
+<a href="../../parte-2-poo/20-herencia/teoria.html">Tema 20: Herencia</a>
+<a href="../../parte-2-poo/21-polimorfismo-abstractas-interfaces/teoria.html">Tema 21: Polimorfismo, clases abstractas e interfaces</a>
+<a href="../../parte-2-poo/22-diseno-modular/teoria.html">Tema 22: Diseño modular y proyecto final</a>
+</nav>
+<main><article>
+<h1 id="tema-5-entrada-y-salida-de-datos">Tema 5: Entrada y salida de datos</h1>
+<blockquote class="objetivos">
+<p><strong>🎯 En este tema aprenderás:</strong></p>
+<ul>
+<li>A mostrar texto y valores por pantalla con <code>print</code>, <code>println</code> y <code>printf</code>.</li>
+<li>A leer datos que escribe el usuario con <code>Scanner</code>.</li>
+<li>A evitar el clásico problema de mezclar <code>nextInt()</code> y <code>nextLine()</code>.</li>
+<li>Qué es la salida de error y cómo redirigir la entrada y la salida desde la terminal.</li>
+</ul>
+</blockquote>
+<p>Un programa sin entrada ni salida no sirve de mucho: tiene que poder <strong>recibir datos</strong> (del teclado, de un fichero...) y <strong>mostrar resultados</strong>. En este tema vemos el teclado y la pantalla; los ficheros llegan en el tema 14.</p>
+<h2 id="salida-por-pantalla">Salida por pantalla</h2>
+<p>Java dispone de tres instrucciones principales para escribir en pantalla:</p>
+<table>
+<thead>
+<tr>
+<th>Instrucción</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>System.out.println(x)</code></td>
+<td>Muestra <code>x</code> y <strong>salta de línea</strong></td>
+</tr>
+<tr>
+<td><code>System.out.print(x)</code></td>
+<td>Muestra <code>x</code> <strong>sin saltar</strong> de línea</td>
+</tr>
+<tr>
+<td><code>System.out.printf(formato, ...)</code></td>
+<td>Muestra texto <strong>con formato</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Salida.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Salida</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">edad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">altura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.756</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ana"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Hola"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Me llamo "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="n">nombre</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span><span class="w">                                    </span><span class="c1">// línea en blanco</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Tengo "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">edad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" años"</span><span class="p">);</span><span class="w">           </span><span class="c1">// concatenación</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Mido "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">altura</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" metros"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">                               </span><span class="c1">// 7 (suma)</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"3 + 4 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">                  </span><span class="c1">// 3 + 4 = 34 (¡texto!)</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"3 + 4 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">));</span><span class="w">                </span><span class="c1">// 3 + 4 = 7</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo:</strong> cuando un <code>+</code> tiene un <code>String</code> a uno de sus lados, <strong>concatena</strong> en vez de sumar. Usa paréntesis para forzar la suma.</p>
+</blockquote>
+<h3 id="caracteres-especiales">Caracteres especiales</h3>
+<p>Dentro de un texto, la barra <code>\</code> inicia una <strong>secuencia de escape</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Secuencia</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\n</code></td>
+<td>salto de línea</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>tabulador</td>
+</tr>
+<tr>
+<td><code>\"</code></td>
+<td>comillas dobles</td>
+</tr>
+<tr>
+<td><code>\'</code></td>
+<td>comilla simple</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>una barra invertida</td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Primera línea\nSegunda línea"</span><span class="p">);</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Ella dijo: \"hola\""</span><span class="p">);</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Ruta: C:\\datos"</span><span class="p">);</span>
+</code></pre></div>
+
+<h3 id="printf-salida-con-formato"><code>printf</code>: salida con formato</h3>
+<p><code>printf</code> permite colocar los valores dentro de un texto y controlar cómo se muestran (por ejemplo, el número de decimales):</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Tipo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%d</code></td>
+<td>entero</td>
+<td><code>printf("%d", 42)</code> → <code>42</code></td>
+</tr>
+<tr>
+<td><code>%f</code></td>
+<td>real</td>
+<td><code>printf("%f", 3.14159)</code> → <code>3,141590</code></td>
+</tr>
+<tr>
+<td><code>%.2f</code></td>
+<td>real con 2 decimales</td>
+<td><code>printf("%.2f", 3.14159)</code> → <code>3,14</code></td>
+</tr>
+<tr>
+<td><code>%s</code></td>
+<td>texto</td>
+<td><code>printf("%s", "hola")</code> → <code>hola</code></td>
+</tr>
+<tr>
+<td><code>%c</code></td>
+<td>un carácter</td>
+<td><code>printf("%c", 'a')</code> → <code>a</code></td>
+</tr>
+<tr>
+<td><code>%b</code></td>
+<td>booleano</td>
+<td><code>printf("%b", true)</code> → <code>true</code></td>
+</tr>
+<tr>
+<td><code>%5d</code></td>
+<td>entero en 5 espacios</td>
+<td><code>printf("%5d", 42)</code> → <code>42</code></td>
+</tr>
+<tr>
+<td><code>%n</code></td>
+<td>salto de línea</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">producto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Camiseta"</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12.5</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">unidades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%s: %d unidades a %.2f € = %.2f €%n"</span><span class="p">,</span><span class="w"> </span><span class="n">producto</span><span class="p">,</span><span class="w"> </span><span class="n">unidades</span><span class="p">,</span><span class="w"> </span><span class="n">precio</span><span class="p">,</span><span class="w"> </span><span class="n">unidades</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">precio</span><span class="p">);</span>
+<span class="c1">// Camiseta: 3 unidades a 12,50 € = 37,50 €</span>
+</code></pre></div>
+
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> el separador decimal depende del idioma del sistema (coma en español, punto en inglés). Es normal que veas <code>12,50</code> en un ordenador y <code>12.50</code> en otro.</p>
+</blockquote>
+<h2 id="entrada-por-teclado-scanner">Entrada por teclado: <code>Scanner</code></h2>
+<p>Para leer lo que escribe el usuario usamos la clase <strong><code>Scanner</code></strong>. Hay que hacer tres cosas: importarla, crear un <code>Scanner</code> conectado al teclado (<code>System.in</code>) y llamar a sus métodos de lectura.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// LeerNumero.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 1. Importar la herramienta</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LeerNumero</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">teclado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span><span class="w">   </span><span class="c1">// 2. Crear el lector (una sola vez)</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Escribe un número entero: "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span><span class="w">                  </span><span class="c1">// 3. Leer</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Has escrito "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">teclado</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Cuando el programa llega a <code>nextInt()</code>, <strong>se detiene y espera</strong> a que el usuario escriba algo y pulse Intro.</p>
+<p>Los métodos de lectura más usados:</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Lee</th>
+<th>Ejemplo de entrada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nextInt()</code></td>
+<td>un número entero</td>
+<td><code>42</code></td>
+</tr>
+<tr>
+<td><code>nextDouble()</code></td>
+<td>un número real</td>
+<td><code>3,14</code> (con coma en un sistema en español)</td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td><strong>una palabra</strong> (hasta el siguiente espacio)</td>
+<td><code>Ana</code></td>
+</tr>
+<tr>
+<td><code>nextLine()</code></td>
+<td><strong>una línea completa</strong></td>
+<td><code>Ana García López</code></td>
+</tr>
+<tr>
+<td><code>nextBoolean()</code></td>
+<td><code>true</code> o <code>false</code></td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Para leer un carácter suelto se usa <code>next().charAt(0)</code>: lee una palabra y se queda con su primera letra.</p>
+<p>Se pueden leer varios valores seguidos; los datos se separan con espacios o saltos de línea:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// LeerVarios.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LeerVarios</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">teclado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Escribe un entero y una letra: "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">next</span><span class="p">().</span><span class="na">charAt</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"He leído "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" y "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">teclado</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Si escribes <code>124 k</code> y pulsas Intro, mostrará <code>He leído 124 y k</code>.</p>
+<blockquote class="importante">
+<p><strong>📌 Importante:</strong> el tipo del método tiene que coincidir con lo que escribe el usuario. Si el programa hace <code>nextInt()</code> y el usuario escribe <code>hola</code>, el programa se rompe con una <code>InputMismatchException</code>. Aprenderás a controlarlo en los temas 7 y 13.</p>
+</blockquote>
+<h3 id="el-problema-de-nextint-nextline">El problema de <code>nextInt()</code> + <code>nextLine()</code></h3>
+<p>Este es el fallo más típico al empezar con <code>Scanner</code>. Fíjate en este programa:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ProblemaLinea.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ProblemaLinea</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">teclado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Edad: "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">edad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Nombre completo: "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span><span class="w">     </span><span class="c1">// ¡No espera! Lee una línea vacía</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">nombre</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" tiene "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">edad</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Al escribir <code>25</code> y pulsar Intro, el teclado envía <strong><code>25</code> + un salto de línea</strong>. <code>nextInt()</code> lee solo el <code>25</code> y deja el salto de línea esperando. Entonces <code>nextLine()</code> lee "lo que queda hasta el final de la línea", que está <strong>vacío</strong>, y el programa no te deja escribir el nombre.</p>
+<p>Hay dos soluciones. La primera es "tragarse" el salto de línea sobrante con un <code>nextLine()</code> extra:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">edad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+<span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span><span class="w">                         </span><span class="c1">// descarta el salto de línea que queda</span>
+<span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span><span class="w">         </span><span class="c1">// ahora sí lee el nombre</span>
+</code></pre></div>
+
+<p>La segunda, más limpia, es <strong>leer siempre líneas completas</strong> y convertir después el texto a número (<code>Integer.parseInt</code>, que veremos en el tema 10):</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">edad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">());</span>
+<span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span>
+</code></pre></div>
+
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> la regla de oro es que <strong>tras un <code>nextInt()</code>, <code>nextDouble()</code> o <code>next()</code> y antes de un <code>nextLine()</code>, hay que limpiar la línea</strong>. Si solo lees números y palabras (sin <code>nextLine()</code>), no tendrás ningún problema.</p>
+</blockquote>
+<h2 id="salida-de-error">Salida de error</h2>
+<p>Además de la pantalla "normal" (<code>System.out</code>), existe una salida separada para mensajes de error: <strong><code>System.err</code></strong>.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Resultado: 42"</span><span class="p">);</span><span class="w">               </span><span class="c1">// salida normal</span>
+<span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error: el fichero no existe"</span><span class="p">);</span><span class="w"> </span><span class="c1">// salida de error</span>
+</code></pre></div>
+
+<p>En pantalla se ven igual (a menudo el IDE pinta los errores en rojo), pero son <strong>dos canales distintos</strong>: así puedes guardar los resultados en un sitio y los errores en otro. Por convención, los mensajes de error y los avisos van por <code>System.err</code>.</p>
+<h2 id="redireccion-desde-la-terminal">Redirección desde la terminal</h2>
+<p>Cuando ejecutas un programa desde la terminal, puedes cambiar de dónde lee y adónde escribe, <strong>sin tocar el código</strong>:</p>
+<div class="codehilite"><pre><span></span><code>java<span class="w"> </span>Programa.java<span class="w"> </span>&gt;<span class="w"> </span>salida.txt<span class="w">             </span><span class="c1"># guarda la salida normal en un fichero</span>
+java<span class="w"> </span>Programa.java<span class="w"> </span>&lt;<span class="w"> </span>entrada.txt<span class="w">            </span><span class="c1"># lee del fichero en vez del teclado</span>
+java<span class="w"> </span>Programa.java<span class="w"> </span>&lt;<span class="w"> </span>entrada.txt<span class="w"> </span>&gt;<span class="w"> </span>salida.txt
+java<span class="w"> </span>Programa.java<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>errores.txt<span class="w">           </span><span class="c1"># guarda solo la salida de error</span>
+</code></pre></div>
+
+<p>Es muy práctico para <strong>probar</strong>: en vez de escribir los datos a mano cada vez, los guardas en <code>entrada.txt</code>. Por ejemplo, si <code>entrada.txt</code> contiene <code>124 k</code>, el programa <code>LeerVarios</code> no pide nada y muestra directamente <code>He leído 124 y k</code>.</p>
+<h2 id="ejemplo-completo-factura-sencilla">Ejemplo completo: factura sencilla</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Factura.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Factura</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">IVA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.21</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">teclado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Nombre del producto: "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">producto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Precio sin IVA: "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextDouble</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Unidades: "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">unidades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">unidades</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVA</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"===== FACTURA ====="</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"Producto: %s%n"</span><span class="p">,</span><span class="w"> </span><span class="n">producto</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"Base:     %.2f €%n"</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"IVA:      %.2f €%n"</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IVA</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"TOTAL:    %.2f €%n"</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">teclado</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Fíjate en que el <code>nextLine()</code> va <strong>primero</strong> (antes de leer números), así que no hay problema con el salto de línea.</p>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li><code>println</code> muestra y salta de línea, <code>print</code> no salta, <code>printf</code> da formato (<code>%d</code>, <code>%.2f</code>, <code>%s</code>).</li>
+<li><code>+</code> con un <code>String</code> <strong>concatena</strong>; usa paréntesis para sumar.</li>
+<li>Para leer: <code>import java.util.Scanner;</code> + <code>new Scanner(System.in)</code> + <code>nextInt()</code>, <code>nextDouble()</code>, <code>next()</code>, <code>nextLine()</code>.</li>
+<li>Tras <code>nextInt()</code>/<code>nextDouble()</code>/<code>next()</code>, limpia la línea con un <code>nextLine()</code> antes de leer una línea completa.</li>
+<li><code>System.err</code> es la salida para errores; <code>&gt;</code>, <code>&lt;</code> y <code>2&gt;</code> redirigen en la terminal.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios</h2>
+<p>En esta misma carpeta tienes <strong>12 ejercicios</strong> independientes (<code>Ejercicio01.java</code> … <code>Ejercicio12.java</code>), ordenados de menos a más difícil (★☆☆☆☆ a ★★★★★). Cada archivo trae su enunciado, ejemplos y una pista en un comentario, y un método vacío que tienes que completar.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> en este tema los ejercicios <strong>leen de un <code>Scanner</code></strong> que te llega como parámetro y <strong>muestran por pantalla</strong> con <code>println</code>/<code>printf</code>. Las pruebas simulan el teclado y recogen lo que escribes en pantalla, así que no tienes que teclear nada para comprobarlos (aunque puedes hacerlo en la «zona libre» del <code>main</code>).</p>
+</blockquote>
+<p>Para comprobar tu trabajo, abre una terminal <strong>en esta carpeta</strong> y ejecuta:</p>
+<div class="codehilite"><pre><span></span><code>java<span class="w"> </span>Pruebas.java<span class="w">            </span><span class="c1"># prueba todos los ejercicios</span>
+java<span class="w"> </span>Pruebas.java<span class="w"> </span><span class="m">3</span><span class="w">          </span><span class="c1"># prueba solo el ejercicio 3, con todo el detalle</span>
+</code></pre></div>
+
+<p><code>Pruebas.java</code> compila y prueba cada ejercicio <strong>por separado</strong>: te muestra una tabla con ✔ (superado), ✘ (respuesta incorrecta), ○ (pendiente), <code>!</code> (no compila o se rompe) y ∞ (tarda demasiado: probablemente un bucle infinito), con un resumen final de tu progreso. Si un ejercicio falla, te dice <strong>qué valores ha probado</strong>, qué esperaba y qué ha obtenido.</p>
+<div class="pie"><a href="../../parte-1-fundamentos/04-operadores-y-expresiones/teoria.html"><small>← Anterior</small>Tema 4: Operadores y expresiones</a><a href="../../parte-1-fundamentos/06-condicionales/teoria.html"><small>Siguiente →</small>Tema 6: Condicionales</a></div>
+</article></main>
+</body>
+</html>

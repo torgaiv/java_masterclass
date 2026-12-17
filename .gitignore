@@ -1,0 +1,13 @@
+# Compilados de Java (VS Code y las pruebas los generan solos)
+*.class
+
+# Entorno de Python para regenerar el HTML
+.venv/
+__pycache__/
+
+# Libro original (Universidad de Alicante): no se redistribuye
+docs/libro-es.pdf
+
+# Configuración local de editores
+.idea/
+.vscode/

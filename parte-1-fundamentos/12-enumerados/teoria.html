@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 12: Enumerados (enum) · Programación en Java desde cero</title>
+<style>
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark){
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+
+
+:root{--bg:#fff;--fg:#1f2430;--muted:#5c6370;--accent:#c2410c;--line:#e5e7eb;--side:#faf7f2;
+--code-bg:#f6f8fa;--code-fg:#1f2430;--inline:#f1ece4;}
+@media (prefers-color-scheme: dark){:root{--bg:#16181d;--fg:#e6e6e6;--muted:#9aa3b2;--accent:#fb923c;
+--line:#2c313a;--side:#1b1e24;--code-bg:#1f2229;--code-fg:#e6e6e6;--inline:#2a2e37;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+display:flex;min-height:100vh}
+nav.lateral{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:1.2rem 1rem;
+position:sticky;top:0;height:100vh;overflow-y:auto;font-size:.9rem;line-height:1.4}
+nav.lateral h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .4rem}
+nav.lateral a{color:var(--fg);text-decoration:none;display:block;padding:.28rem .5rem;border-radius:6px}
+nav.lateral a:hover{background:var(--inline)}
+nav.lateral a.actual{background:var(--accent);color:#fff;font-weight:600}
+nav.lateral .sub a{font-size:.82rem;color:var(--muted);padding:.12rem .5rem .12rem 1.4rem}
+nav.lateral .inicio{font-weight:700;font-size:1rem;margin-bottom:.3rem}
+main{flex:1;min-width:0;padding:2.5rem 3rem 4rem}
+article{max-width:820px;margin:0 auto}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 1.4rem;border-bottom:3px solid var(--accent);padding-bottom:.5rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.18rem;margin:1.8rem 0 .5rem;color:var(--accent)}
+h4{margin:1.4rem 0 .4rem}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent)}
+code{font:.88em/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--inline);padding:.1em .35em;border-radius:4px}
+.codehilite{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;overflow-x:auto}
+.codehilite pre{margin:0;line-height:1.5}
+.codehilite code{background:none;padding:0;font-size:.88rem}
+table{border-collapse:collapse;margin:1.2rem 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+th{background:var(--side)}
+blockquote{margin:1.3rem 0;padding:.7rem 1.1rem;border-left:5px solid var(--muted);background:var(--side);border-radius:0 8px 8px 0}
+blockquote p{margin:.4rem 0}blockquote ul{margin:.3rem 0}
+blockquote.objetivos{border-color:#2563eb}
+blockquote.importante{border-color:#7c3aed}
+blockquote.consejo{border-color:#16a34a}
+blockquote.ojo{border-color:#dc2626}
+blockquote.ampliacion{border-color:#0891b2;border-style:dashed}
+blockquote.piensa{border-color:#d97706}
+details{margin:.5rem 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
+.pie{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.pie a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;max-width:48%}
+.pie a:hover{border-color:var(--accent)}
+.pie small{display:block;color:var(--muted)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1rem 0 2rem}
+.tarjeta{display:block;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--fg);background:var(--side)}
+.tarjeta:hover{border-color:var(--accent)}
+.tarjeta b{display:block;color:var(--accent)}
+.tarjeta span{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){body{display:block}nav.lateral{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+main{padding:1.5rem 1.1rem 3rem}}
+@media print{nav.lateral,.pie{display:none}main{padding:0}}
+
+</style>
+</head>
+<body>
+<nav class="lateral"><a class="inicio" href="../../index.html">📚 Programación en Java desde cero</a>
+<h2>Parte 1 · Fundamentos de programación</h2>
+<a href="../../parte-1-fundamentos/01-pensar-como-programador/teoria.html">Tema 1: Pensar como un programador</a>
+<a href="../../parte-1-fundamentos/02-primer-programa/teoria.html">Tema 2: Tu primer programa en Java</a>
+<a href="../../parte-1-fundamentos/03-variables-y-tipos/teoria.html">Tema 3: Variables y tipos de datos</a>
+<a href="../../parte-1-fundamentos/04-operadores-y-expresiones/teoria.html">Tema 4: Operadores y expresiones</a>
+<a href="../../parte-1-fundamentos/05-entrada-y-salida/teoria.html">Tema 5: Entrada y salida de datos</a>
+<a href="../../parte-1-fundamentos/06-condicionales/teoria.html">Tema 6: Condicionales</a>
+<a href="../../parte-1-fundamentos/07-bucles/teoria.html">Tema 7: Bucles</a>
+<a href="../../parte-1-fundamentos/08-metodos/teoria.html">Tema 8: Métodos</a>
+<a href="../../parte-1-fundamentos/09-arrays/teoria.html">Tema 9: Arrays y matrices</a>
+<a href="../../parte-1-fundamentos/10-strings/teoria.html">Tema 10: Cadenas de texto (String)</a>
+<a href="../../parte-1-fundamentos/11-listas/teoria.html">Tema 11: Listas dinámicas (ArrayList)</a>
+<a class="actual" href="../../parte-1-fundamentos/12-enumerados/teoria.html">Tema 12: Enumerados (enum)</a>
+<div class="sub">
+<a href="#declarar-y-usar-un-enum">Declarar y usar un enum</a>
+<a href="#enum-con-switch">Enum con switch</a>
+<a href="#metodos-utiles-de-un-enum">Métodos útiles de un enum</a>
+<a href="#un-adelanto-enumerados-con-datos">🚀 Un adelanto: enumerados con datos</a>
+<a href="#resumen">Resumen</a>
+<a href="#ejercicios">Ejercicios</a>
+</div>
+<a href="../../parte-1-fundamentos/13-errores-y-excepciones/teoria.html">Tema 13: Errores y excepciones</a>
+<a href="../../parte-1-fundamentos/14-ficheros/teoria.html">Tema 14: Ficheros de texto</a>
+<a href="../../parte-1-fundamentos/15-depurar-y-probar/teoria.html">Tema 15: Depurar, probar y resolver problemas</a>
+<h2>Parte 2 · Programación orientada a objetos</h2>
+<a href="../../parte-2-poo/16-clases-y-objetos/teoria.html">Tema 16: Clases y objetos</a>
+<a href="../../parte-2-poo/17-encapsulacion-y-constructores/teoria.html">Tema 17: Encapsulación y constructores</a>
+<a href="../../parte-2-poo/18-static-y-metodos-de-objeto/teoria.html">Tema 18: Miembros static, toString y equals</a>
+<a href="../../parte-2-poo/19-relaciones-entre-clases/teoria.html">Tema 19: Relaciones entre clases</a>
+<a href="../../parte-2-poo/20-herencia/teoria.html">Tema 20: Herencia</a>
+<a href="../../parte-2-poo/21-polimorfismo-abstractas-interfaces/teoria.html">Tema 21: Polimorfismo, clases abstractas e interfaces</a>
+<a href="../../parte-2-poo/22-diseno-modular/teoria.html">Tema 22: Diseño modular y proyecto final</a>
+</nav>
+<main><article>
+<h1 id="tema-12-enumerados-enum">Tema 12: Enumerados (<code>enum</code>)</h1>
+<blockquote class="objetivos">
+<p><strong>🎯 En este tema aprenderás:</strong></p>
+<ul>
+<li>Qué es un enumerado y qué problema resuelve.</li>
+<li>A declararlo, usarlo en variables y compararlo.</li>
+<li>A usarlo con <code>switch</code> y a recorrer todos sus valores.</li>
+</ul>
+</blockquote>
+<p>A veces una variable solo puede tomar <strong>un conjunto cerrado de valores</strong>: los días de la semana, los palos de una baraja, los estados de un semáforo. Podríamos usar números (<code>0</code> = lunes, <code>1</code> = martes...) o textos (<code>"lunes"</code>), pero ambos son propensos a errores:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w">                  </span><span class="c1">// ¿7 es domingo? ¿o es que no existe el día 7?</span>
+<span class="n">String</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"VERDRE"</span><span class="p">;</span><span class="w">     </span><span class="c1">// una errata que Java no detecta</span>
+</code></pre></div>
+
+<p>Un <strong>enumerado</strong> (<code>enum</code>) define un tipo nuevo con <strong>exactamente los valores permitidos</strong>, cada uno con un nombre. Los valores se llaman <strong>enumeradores</strong> y se escriben en <code>MAYÚSCULAS</code>.</p>
+<h2 id="declarar-y-usar-un-enum">Declarar y usar un enum</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Semaforo.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Semaforo</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">enum</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ROJO</span><span class="p">,</span><span class="w"> </span><span class="n">AMARILLO</span><span class="p">,</span><span class="w"> </span><span class="n">VERDE</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Color</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">ROJO</span><span class="p">;</span><span class="w">               </span><span class="c1">// se usa Tipo.VALOR</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">actual</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">VERDE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">             </span><span class="c1">// se compara con ==</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Puedes pasar"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Detente"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li>Se declara con <code>enum NombreDelTipo { VALOR1, VALOR2, ... }</code>.</li>
+<li>Se usa escribiendo el <strong>nombre del tipo, un punto y el valor</strong>: <code>Color.ROJO</code>.</li>
+<li>Con enumerados <strong>sí se puede</strong> usar <code>==</code> sin problemas.</li>
+<li>Una variable de tipo <code>Color</code> <strong>solo puede valer</strong> <code>ROJO</code>, <code>AMARILLO</code>, <code>VERDE</code> (o <code>null</code>): si te equivocas (<code>Color.VERDRE</code>), <strong>no compila</strong>.</li>
+</ul>
+<blockquote class="importante">
+<p><strong>📌 Importante:</strong> a diferencia de lenguajes como C++, <strong>un enum de Java no es un número disfrazado</strong>. No puedes comparar <code>actual == 0</code> ni asignar <code>actual = 2</code>. El compilador te protege de esos errores.</p>
+</blockquote>
+<p>Se pueden declarar dentro de la clase (como arriba) o en su propio archivo (<code>Color.java</code>) cuando los usen varias clases.</p>
+<h2 id="enum-con-switch">Enum con <code>switch</code></h2>
+<p>Los enumerados y el <code>switch</code> se llevan muy bien. Dentro de los <code>case</code> <strong>se escribe solo el nombre del valor</strong>, sin <code>Color.</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// SemaforoSwitch.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SemaforoSwitch</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">enum</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ROJO</span><span class="p">,</span><span class="w"> </span><span class="n">AMARILLO</span><span class="p">,</span><span class="w"> </span><span class="n">VERDE</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">accion</span><span class="p">(</span><span class="n">Color</span><span class="w"> </span><span class="n">color</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">resultado</span><span class="p">;</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">color</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">ROJO</span><span class="p">:</span>
+<span class="w">                </span><span class="n">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Detente"</span><span class="p">;</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">AMARILLO</span><span class="p">:</span>
+<span class="w">                </span><span class="n">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Precaución"</span><span class="p">;</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">VERDE</span><span class="p">:</span>
+<span class="w">                </span><span class="n">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Avanza"</span><span class="p">;</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">default</span><span class="p">:</span>
+<span class="w">                </span><span class="n">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"?"</span><span class="p">;</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">resultado</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">accion</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">AMARILLO</span><span class="p">));</span><span class="w">     </span><span class="c1">// Precaución</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="metodos-utiles-de-un-enum">Métodos útiles de un enum</h2>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+<th>Ejemplo con <code>Color.VERDE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>values()</code></td>
+<td>array con <strong>todos</strong> los valores</td>
+<td><code>Color.values()</code> → <code>{ROJO, AMARILLO, VERDE}</code></td>
+</tr>
+<tr>
+<td><code>name()</code></td>
+<td>el nombre como <code>String</code></td>
+<td><code>"VERDE"</code></td>
+</tr>
+<tr>
+<td><code>ordinal()</code></td>
+<td>la <strong>posición</strong> (empieza en 0)</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>valueOf(texto)</code></td>
+<td>convierte un texto en su valor</td>
+<td><code>Color.valueOf("VERDE")</code></td>
+</tr>
+<tr>
+<td><code>toString()</code></td>
+<td>igual que <code>name()</code> (es lo que muestra <code>println</code>)</td>
+<td><code>"VERDE"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code><span class="c1">// RecorrerEnum.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">RecorrerEnum</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">enum</span><span class="w"> </span><span class="n">Dia</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">LUNES</span><span class="p">,</span><span class="w"> </span><span class="n">MARTES</span><span class="p">,</span><span class="w"> </span><span class="n">MIERCOLES</span><span class="p">,</span><span class="w"> </span><span class="n">JUEVES</span><span class="p">,</span><span class="w"> </span><span class="n">VIERNES</span><span class="p">,</span><span class="w"> </span><span class="n">SABADO</span><span class="p">,</span><span class="w"> </span><span class="n">DOMINGO</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Recorrer todos los valores</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Dia</span><span class="w"> </span><span class="n">dia</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Dia</span><span class="p">.</span><span class="na">values</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">dia</span><span class="p">.</span><span class="na">ordinal</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dia</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c1">// Convertir un texto en enum</span>
+<span class="w">        </span><span class="n">Dia</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dia</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="s">"SABADO"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">finDeSemana</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Dia</span><span class="p">.</span><span class="na">SABADO</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Dia</span><span class="p">.</span><span class="na">DOMINGO</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" fin de semana: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">finDeSemana</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo:</strong> <code>Dia.valueOf("Sabado")</code> (con minúsculas) lanza una <code>IllegalArgumentException</code>: el texto tiene que coincidir <strong>exactamente</strong> con el nombre.</p>
+</blockquote>
+<p>Internamente, cada valor tiene un número (su <code>ordinal()</code>, la posición en la que lo declaraste), pero <strong>solo para uso interno</strong>: nunca deberías basar tu lógica en él.</p>
+<h2 id="un-adelanto-enumerados-con-datos">🚀 Un adelanto: enumerados con datos</h2>
+<p>Un <code>enum</code> en Java puede además tener atributos y métodos. Lo entenderás completamente en la Parte 2, pero te sirve para ver su potencia:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Planetas.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Planetas</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">enum</span><span class="w"> </span><span class="n">Planeta</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">MERCURIO</span><span class="p">(</span><span class="mf">0.38</span><span class="p">),</span><span class="w"> </span><span class="n">TIERRA</span><span class="p">(</span><span class="mf">1.00</span><span class="p">),</span><span class="w"> </span><span class="n">JUPITER</span><span class="p">(</span><span class="mf">2.53</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">gravedad</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Planeta</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">gravedad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="na">gravedad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gravedad</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="nf">pesoEn</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">pesoEnTierra</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">pesoEnTierra</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">gravedad</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Planeta</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Planeta</span><span class="p">.</span><span class="na">values</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"Pesarías %.1f kg en %s%n"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">pesoEn</span><span class="p">(</span><span class="mi">70</span><span class="p">),</span><span class="w"> </span><span class="n">p</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Un <strong>enum</strong> es un tipo con un <strong>conjunto cerrado</strong> de valores: <code>enum Color { ROJO, VERDE }</code>.</li>
+<li>Se usa con <code>Tipo.VALOR</code>, se compara con <code>==</code> y funciona con <code>switch</code>.</li>
+<li>Evita los errores de usar números o textos "mágicos": el compilador rechaza valores inexistentes.</li>
+<li><code>values()</code> recorre todos los valores; <code>valueOf(texto)</code> convierte un texto en un valor.</li>
+<li>Un enum <strong>no se convierte</strong> a número ni se compara con uno.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios</h2>
+<p>En esta misma carpeta tienes <strong>8 ejercicios</strong> independientes (<code>Ejercicio01.java</code> … <code>Ejercicio08.java</code>), ordenados de menos a más difícil (★☆☆☆☆ a ★★★★★). Cada archivo trae su enunciado, ejemplos y una pista en un comentario, y un método vacío que tienes que completar.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> en cada archivo, el <code>enum</code> ya está declarado <strong>encima de la clase</strong> (en uno de los ejercicios tendrás que escribirlo tú). Las pruebas usan sus valores directamente.</p>
+</blockquote>
+<p>Para comprobar tu trabajo, abre una terminal <strong>en esta carpeta</strong> y ejecuta:</p>
+<div class="codehilite"><pre><span></span><code>java<span class="w"> </span>Pruebas.java<span class="w">            </span><span class="c1"># prueba todos los ejercicios</span>
+java<span class="w"> </span>Pruebas.java<span class="w"> </span><span class="m">3</span><span class="w">          </span><span class="c1"># prueba solo el ejercicio 3, con todo el detalle</span>
+</code></pre></div>
+
+<p><code>Pruebas.java</code> compila y prueba cada ejercicio <strong>por separado</strong>: te muestra una tabla con ✔ (superado), ✘ (respuesta incorrecta), ○ (pendiente), <code>!</code> (no compila o se rompe) y ∞ (tarda demasiado: probablemente un bucle infinito), con un resumen final de tu progreso. Si un ejercicio falla, te dice <strong>qué valores ha probado</strong>, qué esperaba y qué ha obtenido.</p>
+<div class="pie"><a href="../../parte-1-fundamentos/11-listas/teoria.html"><small>← Anterior</small>Tema 11: Listas dinámicas (ArrayList)</a><a href="../../parte-1-fundamentos/13-errores-y-excepciones/teoria.html"><small>Siguiente →</small>Tema 13: Errores y excepciones</a></div>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+// Abre este archivo en VS Code (Archivo → Abrir área de trabajo desde archivo…).
+// Cada tema se abre como una carpeta independiente: así «Run Java» ejecuta solo el
+// archivo que tienes abierto, y en Pruebas.java prueba los ejercicios de ese tema.
+{
+  "folders": [
+    {
+      "name": "Tema 01 · Pensar como un programador",
+      "path": "parte-1-fundamentos/01-pensar-como-programador"
+    },
+    {
+      "name": "Tema 02 · Tu primer programa en Java",
+      "path": "parte-1-fundamentos/02-primer-programa"
+    },
+    {
+      "name": "Tema 03 · Variables y tipos de datos",
+      "path": "parte-1-fundamentos/03-variables-y-tipos"
+    },
+    {
+      "name": "Tema 04 · Operadores y expresiones",
+      "path": "parte-1-fundamentos/04-operadores-y-expresiones"
+    },
+    {
+      "name": "Tema 05 · Entrada y salida de datos",
+      "path": "parte-1-fundamentos/05-entrada-y-salida"
+    },
+    {
+      "name": "Tema 06 · Condicionales",
+      "path": "parte-1-fundamentos/06-condicionales"
+    },
+    {
+      "name": "Tema 07 · Bucles",
+      "path": "parte-1-fundamentos/07-bucles"
+    },
+    {
+      "name": "Tema 08 · Métodos",
+      "path": "parte-1-fundamentos/08-metodos"
+    },
+    {
+      "name": "Tema 09 · Arrays y matrices",
+      "path": "parte-1-fundamentos/09-arrays"
+    },
+    {
+      "name": "Tema 10 · Cadenas de texto (String)",
+      "path": "parte-1-fundamentos/10-strings"
+    },
+    {
+      "name": "Tema 11 · Listas dinámicas (ArrayList)",
+      "path": "parte-1-fundamentos/11-listas"
+    },
+    {
+      "name": "Tema 12 · Enumerados (enum)",
+      "path": "parte-1-fundamentos/12-enumerados"
+    },
+    {
+      "name": "Tema 13 · Errores y excepciones",
+      "path": "parte-1-fundamentos/13-errores-y-excepciones"
+    },
+    {
+      "name": "Tema 14 · Ficheros de texto",
+      "path": "parte-1-fundamentos/14-ficheros"
+    },
+    {
+      "name": "Tema 15 · Depurar, probar y resolver problemas",
+      "path": "parte-1-fundamentos/15-depurar-y-probar"
+    },
+    {
+      "name": "Tema 16 · Clases y objetos",
+      "path": "parte-2-poo/16-clases-y-objetos"
+    },
+    {
+      "name": "Tema 17 · Encapsulación y constructores",
+      "path": "parte-2-poo/17-encapsulacion-y-constructores"
+    },
+    {
+      "name": "Tema 18 · Miembros static, toString y equals",
+      "path": "parte-2-poo/18-static-y-metodos-de-objeto"
+    },
+    {
+      "name": "Tema 19 · Relaciones entre clases",
+      "path": "parte-2-poo/19-relaciones-entre-clases"
+    },
+    {
+      "name": "Tema 20 · Herencia",
+      "path": "parte-2-poo/20-herencia"
+    },
+    {
+      "name": "Tema 21 · Polimorfismo, clases abstractas e interfaces",
+      "path": "parte-2-poo/21-polimorfismo-abstractas-interfaces"
+    },
+    {
+      "name": "Tema 22 · Diseño modular y proyecto final",
+      "path": "parte-2-poo/22-diseno-modular"
+    },
+    {
+      "name": "Documentos del curso",
+      "path": "docs"
+    }
+  ],
+  "settings": {
+    "java.debug.settings.onBuildFailureProceed": true,
+    "java.debug.settings.console": "integratedTerminal",
+    "files.exclude": {
+      "**/*.class": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "vscjava.vscode-java-pack"
+    ]
+  }
+}

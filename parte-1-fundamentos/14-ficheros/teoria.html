@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 14: Ficheros de texto · Programación en Java desde cero</title>
+<style>
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark){
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+
+
+:root{--bg:#fff;--fg:#1f2430;--muted:#5c6370;--accent:#c2410c;--line:#e5e7eb;--side:#faf7f2;
+--code-bg:#f6f8fa;--code-fg:#1f2430;--inline:#f1ece4;}
+@media (prefers-color-scheme: dark){:root{--bg:#16181d;--fg:#e6e6e6;--muted:#9aa3b2;--accent:#fb923c;
+--line:#2c313a;--side:#1b1e24;--code-bg:#1f2229;--code-fg:#e6e6e6;--inline:#2a2e37;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+display:flex;min-height:100vh}
+nav.lateral{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:1.2rem 1rem;
+position:sticky;top:0;height:100vh;overflow-y:auto;font-size:.9rem;line-height:1.4}
+nav.lateral h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .4rem}
+nav.lateral a{color:var(--fg);text-decoration:none;display:block;padding:.28rem .5rem;border-radius:6px}
+nav.lateral a:hover{background:var(--inline)}
+nav.lateral a.actual{background:var(--accent);color:#fff;font-weight:600}
+nav.lateral .sub a{font-size:.82rem;color:var(--muted);padding:.12rem .5rem .12rem 1.4rem}
+nav.lateral .inicio{font-weight:700;font-size:1rem;margin-bottom:.3rem}
+main{flex:1;min-width:0;padding:2.5rem 3rem 4rem}
+article{max-width:820px;margin:0 auto}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 1.4rem;border-bottom:3px solid var(--accent);padding-bottom:.5rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.18rem;margin:1.8rem 0 .5rem;color:var(--accent)}
+h4{margin:1.4rem 0 .4rem}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent)}
+code{font:.88em/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--inline);padding:.1em .35em;border-radius:4px}
+.codehilite{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;overflow-x:auto}
+.codehilite pre{margin:0;line-height:1.5}
+.codehilite code{background:none;padding:0;font-size:.88rem}
+table{border-collapse:collapse;margin:1.2rem 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+th{background:var(--side)}
+blockquote{margin:1.3rem 0;padding:.7rem 1.1rem;border-left:5px solid var(--muted);background:var(--side);border-radius:0 8px 8px 0}
+blockquote p{margin:.4rem 0}blockquote ul{margin:.3rem 0}
+blockquote.objetivos{border-color:#2563eb}
+blockquote.importante{border-color:#7c3aed}
+blockquote.consejo{border-color:#16a34a}
+blockquote.ojo{border-color:#dc2626}
+blockquote.ampliacion{border-color:#0891b2;border-style:dashed}
+blockquote.piensa{border-color:#d97706}
+details{margin:.5rem 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
+.pie{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.pie a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;max-width:48%}
+.pie a:hover{border-color:var(--accent)}
+.pie small{display:block;color:var(--muted)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1rem 0 2rem}
+.tarjeta{display:block;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--fg);background:var(--side)}
+.tarjeta:hover{border-color:var(--accent)}
+.tarjeta b{display:block;color:var(--accent)}
+.tarjeta span{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){body{display:block}nav.lateral{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+main{padding:1.5rem 1.1rem 3rem}}
+@media print{nav.lateral,.pie{display:none}main{padding:0}}
+
+</style>
+</head>
+<body>
+<nav class="lateral"><a class="inicio" href="../../index.html">📚 Programación en Java desde cero</a>
+<h2>Parte 1 · Fundamentos de programación</h2>
+<a href="../../parte-1-fundamentos/01-pensar-como-programador/teoria.html">Tema 1: Pensar como un programador</a>
+<a href="../../parte-1-fundamentos/02-primer-programa/teoria.html">Tema 2: Tu primer programa en Java</a>
+<a href="../../parte-1-fundamentos/03-variables-y-tipos/teoria.html">Tema 3: Variables y tipos de datos</a>
+<a href="../../parte-1-fundamentos/04-operadores-y-expresiones/teoria.html">Tema 4: Operadores y expresiones</a>
+<a href="../../parte-1-fundamentos/05-entrada-y-salida/teoria.html">Tema 5: Entrada y salida de datos</a>
+<a href="../../parte-1-fundamentos/06-condicionales/teoria.html">Tema 6: Condicionales</a>
+<a href="../../parte-1-fundamentos/07-bucles/teoria.html">Tema 7: Bucles</a>
+<a href="../../parte-1-fundamentos/08-metodos/teoria.html">Tema 8: Métodos</a>
+<a href="../../parte-1-fundamentos/09-arrays/teoria.html">Tema 9: Arrays y matrices</a>
+<a href="../../parte-1-fundamentos/10-strings/teoria.html">Tema 10: Cadenas de texto (String)</a>
+<a href="../../parte-1-fundamentos/11-listas/teoria.html">Tema 11: Listas dinámicas (ArrayList)</a>
+<a href="../../parte-1-fundamentos/12-enumerados/teoria.html">Tema 12: Enumerados (enum)</a>
+<a href="../../parte-1-fundamentos/13-errores-y-excepciones/teoria.html">Tema 13: Errores y excepciones</a>
+<a class="actual" href="../../parte-1-fundamentos/14-ficheros/teoria.html">Tema 14: Ficheros de texto</a>
+<div class="sub">
+<a href="#por-que-necesitamos-ficheros">Por qué necesitamos ficheros</a>
+<a href="#donde-esta-mi-fichero-las-rutas">Dónde está mi fichero: las rutas</a>
+<a href="#leer-un-fichero">Leer un fichero</a>
+<a href="#escribir-en-un-fichero">Escribir en un fichero</a>
+<a href="#ejemplo-completo-guardar-y-cargar-una-lista">Ejemplo completo: guardar y cargar una lista</a>
+<a href="#errores-tipicos">Errores típicos</a>
+<a href="#resumen">Resumen</a>
+<a href="#ejercicios">Ejercicios</a>
+</div>
+<a href="../../parte-1-fundamentos/15-depurar-y-probar/teoria.html">Tema 15: Depurar, probar y resolver problemas</a>
+<h2>Parte 2 · Programación orientada a objetos</h2>
+<a href="../../parte-2-poo/16-clases-y-objetos/teoria.html">Tema 16: Clases y objetos</a>
+<a href="../../parte-2-poo/17-encapsulacion-y-constructores/teoria.html">Tema 17: Encapsulación y constructores</a>
+<a href="../../parte-2-poo/18-static-y-metodos-de-objeto/teoria.html">Tema 18: Miembros static, toString y equals</a>
+<a href="../../parte-2-poo/19-relaciones-entre-clases/teoria.html">Tema 19: Relaciones entre clases</a>
+<a href="../../parte-2-poo/20-herencia/teoria.html">Tema 20: Herencia</a>
+<a href="../../parte-2-poo/21-polimorfismo-abstractas-interfaces/teoria.html">Tema 21: Polimorfismo, clases abstractas e interfaces</a>
+<a href="../../parte-2-poo/22-diseno-modular/teoria.html">Tema 22: Diseño modular y proyecto final</a>
+</nav>
+<main><article>
+<h1 id="tema-14-ficheros-de-texto">Tema 14: Ficheros de texto</h1>
+<blockquote class="objetivos">
+<p><strong>🎯 En este tema aprenderás:</strong></p>
+<ul>
+<li>Por qué hacen falta los ficheros y qué es el acceso secuencial.</li>
+<li>A leer un fichero de texto línea a línea y palabra a palabra.</li>
+<li>A escribir en un fichero, sobrescribiéndolo o añadiendo al final.</li>
+<li>A gestionar los errores típicos (fichero inexistente) y a cerrar los ficheros con <code>try-with-resources</code>.</li>
+</ul>
+</blockquote>
+<h2 id="por-que-necesitamos-ficheros">Por qué necesitamos ficheros</h2>
+<p>Todos los datos con los que hemos trabajado hasta ahora viven en la <strong>memoria RAM</strong>. Es muy rápida, pero <strong>volátil</strong>: cuando el programa termina, los datos desaparecen. Si queremos que la lista de tareas, las notas de los alumnos o la partida guardada <strong>sobrevivan</strong>, hay que guardarlas en el <strong>disco</strong>, dentro de <strong>ficheros</strong>.</p>
+<p>Un fichero de texto guarda la información como <strong>secuencias de caracteres</strong>, tal como se verían en pantalla (el número <code>19</code> se guarda como los caracteres <code>'1'</code> y <code>'9'</code>). Son ficheros de texto: el código fuente <code>.java</code> que escribes, una página web <code>.html</code>, un fichero de configuración o un <code>.csv</code>. Se pueden abrir con cualquier editor de texto.</p>
+<p>El modo de acceso más habitual es el <strong>acceso secuencial</strong>: se lee o se escribe <strong>en orden</strong>, empezando por el principio y uno detrás de otro.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> hay otros ficheros, llamados <em>binarios</em> (imágenes, música, programas), que no son legibles como texto. No los veremos en esta masterclass.</p>
+</blockquote>
+<h2 id="donde-esta-mi-fichero-las-rutas">Dónde está mi fichero: las rutas</h2>
+<p>Cuando escribes <code>"datos.txt"</code>, Java lo busca en la <strong>carpeta desde donde ejecutas el programa</strong> (la carpeta de trabajo de tu terminal). Esa es una <strong>ruta relativa</strong>. También hay <strong>rutas absolutas</strong> (<code>/home/ana/datos.txt</code> o <code>C:\Users\ana\datos.txt</code>), pero hacen que tu programa solo funcione en tu ordenador: <strong>prefiere rutas relativas</strong>.</p>
+<p>Para el resto del tema crea, junto a tu programa, un archivo llamado <code>datos.txt</code> con este contenido:</p>
+<div class="codehilite"><pre><span></span><code>hola 123 1024
+mundo 43 23
+</code></pre></div>
+
+<h2 id="leer-un-fichero">Leer un fichero</h2>
+<p>Hay que importar <code>java.io.File</code> y <code>java.io.FileNotFoundException</code>, además de <code>java.util.Scanner</code>. La idea es la misma que leer del teclado, pero conectando el <code>Scanner</code> a un <code>File</code> en lugar de a <code>System.in</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// LeerLineas.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.File</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileNotFoundException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LeerLineas</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Scanner</span><span class="w"> </span><span class="n">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">"datos.txt"</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">lector</span><span class="p">.</span><span class="na">hasNextLine</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// ¿queda alguna línea?</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">linea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Leída: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">linea</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">FileNotFoundException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error: no se puede abrir datos.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Para un <code>datos.txt</code> con el contenido anterior, muestra:</p>
+<div class="codehilite"><pre><span></span><code>Leída: hola 123 1024
+Leída: mundo 43 23
+</code></pre></div>
+
+<p>Veamos las novedades:</p>
+<ul>
+<li><strong><code>new File("datos.txt")</code></strong> representa el fichero real en el disco.</li>
+<li><strong><code>FileNotFoundException</code></strong> es una <strong>excepción comprobada</strong> (tema 13): Java te <strong>obliga</strong> a tratar el caso de que el fichero no exista, con <code>try/catch</code>. Es el equivalente a "comprobar que se ha abierto bien".</li>
+<li><strong><code>while (lector.hasNextLine())</code></strong> repite mientras <strong>quede</strong> otra línea por leer. Así nunca nos pasamos del final del fichero.</li>
+</ul>
+<h3 id="try-with-resources-cerrar-el-fichero-solo"><code>try-with-resources</code>: cerrar el fichero solo</h3>
+<p>Un fichero abierto es un <strong>recurso</strong> que hay que <strong>cerrar</strong> al terminar (si no, puede quedar bloqueado o perderse datos). Los paréntesis detrás del <code>try</code> (<strong><code>try (Scanner lector = ...)</code></strong>) hacen que Java <strong>lo cierre automáticamente</strong> al acabar el bloque, ocurra lo que ocurra. Úsalo siempre que abras un fichero.</p>
+<h3 id="los-metodos-de-lectura">Los métodos de lectura</h3>
+<p><code>Scanner</code> lee de un fichero <strong>igual que del teclado</strong> (tema 5), y los métodos <code>hasNext...()</code> indican si queda algo del tipo correspondiente:</p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hasNextLine()</code></td>
+<td><code>nextLine()</code>: una <strong>línea</strong> completa</td>
+</tr>
+<tr>
+<td><code>hasNext()</code></td>
+<td><code>next()</code>: una <strong>palabra</strong> (se saltan espacios y saltos de línea)</td>
+</tr>
+<tr>
+<td><code>hasNextInt()</code></td>
+<td><code>nextInt()</code>: un <strong>entero</strong></td>
+</tr>
+<tr>
+<td><code>hasNextDouble()</code></td>
+<td><code>nextDouble()</code>: un <strong>real</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Leer <strong>palabra a palabra con tipos</strong>, para un fichero que tiene en cada línea un texto y dos enteros (<code>hola 123 1024</code>):</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// LeerTipos.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.File</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileNotFoundException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LeerTipos</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Scanner</span><span class="w"> </span><span class="n">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">"datos.txt"</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">lector</span><span class="p">.</span><span class="na">hasNext</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">next</span><span class="p">();</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Leído: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">FileNotFoundException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error: no se puede abrir el fichero"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Otro formato frecuente: primero un número que indica <strong>cuántos datos vienen detrás</strong>, y luego los datos. Por ejemplo, un fichero <code>nombres.txt</code> con <code>3 pedro antonio jordi</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// LeerNombres.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.File</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileNotFoundException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LeerNombres</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Scanner</span><span class="w"> </span><span class="n">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">"nombres.txt"</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">cuantos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cuantos</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">next</span><span class="p">();</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Nombre("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">") = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nombre</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">FileNotFoundException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error: no se puede abrir nombres.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Lo primero es leer el número para saber <strong>cuántas veces</strong> repetir el bucle.</p>
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo:</strong> si mezclas <code>nextInt()</code> o <code>next()</code> con <code>nextLine()</code> en el fichero, te encontrarás con el mismo problema del tema 5. Elige un estilo: o palabra a palabra, o línea a línea.</p>
+</blockquote>
+<h3 id="fichero-de-datos-separados-por-comas-csv">Fichero de datos separados por comas (CSV)</h3>
+<p>Lo más práctico suele ser <strong>leer línea a línea</strong> y trocear cada línea con <code>split</code> (tema 10). Un fichero <code>alumnos.csv</code> así:</p>
+<div class="codehilite"><pre><span></span><code>Ana,8.5,2
+Luis,6.0,1
+Marta,9.25,3
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1">// LeerCSV.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.File</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileNotFoundException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LeerCSV</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nombres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">notas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Double</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Scanner</span><span class="w"> </span><span class="n">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">"alumnos.csv"</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">lector</span><span class="p">.</span><span class="na">hasNextLine</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">linea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">linea</span><span class="p">.</span><span class="na">isBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">                        </span><span class="c1">// ignora líneas vacías</span>
+<span class="w">                    </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">campos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">linea</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">","</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">nombres</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">campos</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">notas</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">Double</span><span class="p">.</span><span class="na">parseDouble</span><span class="p">(</span><span class="n">campos</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">));</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">FileNotFoundException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error: no se puede abrir alumnos.csv"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nombres</span><span class="p">.</span><span class="na">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">nombres</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" → "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">notas</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">i</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="leer-todo-de-golpe">🚀 Leer todo de golpe</h3>
+<p>Para ficheros pequeños, hay una forma aún más corta, con la clase <code>Files</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// LeerTodo.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LeerTodo</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lineas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">readAllLines</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"datos.txt"</span><span class="p">));</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">linea</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">lineas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">linea</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">contenido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">readString</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"datos.txt"</span><span class="p">));</span><span class="w">   </span><span class="c1">// todo en un único String</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">contenido</span><span class="p">.</span><span class="na">length</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" caracteres"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IOException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error al leer el fichero: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="escribir-en-un-fichero">Escribir en un fichero</h2>
+<p>Para escribir se usa <strong><code>PrintWriter</code></strong>, que funciona <strong>exactamente igual que <code>System.out</code></strong>: tiene <code>println</code>, <code>print</code> y <code>printf</code>. Se conecta a un fichero con un <code>FileWriter</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Escribir.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileWriter</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.PrintWriter</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Escribir</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">PrintWriter</span><span class="w"> </span><span class="n">escritor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PrintWriter</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">FileWriter</span><span class="p">(</span><span class="s">"salida.txt"</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">            </span><span class="n">escritor</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Primera línea"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">escritor</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Segunda línea"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">escritor</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"El número es %d y el real %.2f%n"</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mf">3.14159</span><span class="p">);</span>
+
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IOException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error al escribir: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Si <code>salida.txt</code> no existe, <strong>se crea</strong>.</p>
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo:</strong> al abrir un fichero que <strong>ya existe</strong> para escribir, <strong>se borra todo su contenido anterior</strong>. Es el fallo más doloroso con ficheros: asegúrate de no sobrescribir lo que querías conservar.</p>
+</blockquote>
+<h3 id="modos-de-apertura">Modos de apertura</h3>
+<table>
+<thead>
+<tr>
+<th>Quiero...</th>
+<th>Cómo se abre</th>
+<th>Qué pasa si ya existe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Leer</strong></td>
+<td><code>new Scanner(new File("x.txt"))</code></td>
+<td>Se lee desde el principio; si no existe, <code>FileNotFoundException</code></td>
+</tr>
+<tr>
+<td><strong>Escribir desde cero</strong></td>
+<td><code>new FileWriter("x.txt")</code></td>
+<td>Se <strong>borra</strong> el contenido y se escribe de nuevo</td>
+</tr>
+<tr>
+<td><strong>Añadir al final</strong></td>
+<td><code>new FileWriter("x.txt", true)</code></td>
+<td>Se <strong>conserva</strong> el contenido y se escribe a continuación</td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Anadir.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileWriter</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.PrintWriter</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Anadir</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// El segundo parámetro true = modo "append" (añadir)</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">PrintWriter</span><span class="w"> </span><span class="n">escritor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PrintWriter</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">FileWriter</span><span class="p">(</span><span class="s">"registro.txt"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">escritor</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Nueva entrada del registro"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IOException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error al escribir: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Cada vez que ejecutes este programa, <code>registro.txt</code> <strong>crecerá</strong> en una línea.</p>
+<h2 id="ejemplo-completo-guardar-y-cargar-una-lista">Ejemplo completo: guardar y cargar una lista</h2>
+<p>Combinando listas (tema 11) y ficheros: un programa que <strong>guarda</strong> su lista de nombres al salir y la <strong>recupera</strong> al arrancar.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Agenda.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.File</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileNotFoundException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileWriter</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.PrintWriter</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Agenda</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">FICHERO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"agenda.txt"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">cargar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">contactos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">File</span><span class="w"> </span><span class="n">fichero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">FICHERO</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fichero</span><span class="p">.</span><span class="na">exists</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">                                 </span><span class="c1">// la primera vez no existirá</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Scanner</span><span class="w"> </span><span class="n">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">fichero</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">lector</span><span class="p">.</span><span class="na">hasNextLine</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">contactos</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">lector</span><span class="p">.</span><span class="na">nextLine</span><span class="p">());</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">FileNotFoundException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"No se pudo leer "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FICHERO</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">contactos</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">guardar</span><span class="p">(</span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">contactos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">PrintWriter</span><span class="w"> </span><span class="n">escritor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PrintWriter</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">FileWriter</span><span class="p">(</span><span class="n">FICHERO</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">contacto</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">contactos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">escritor</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">contacto</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IOException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"No se pudo guardar: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">teclado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">contactos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cargar</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Contactos guardados: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">contactos</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Nuevo contacto (vacío para no añadir): "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">().</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">nuevo</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">contactos</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">nuevo</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">guardar</span><span class="p">(</span><span class="n">contactos</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">contactos</span><span class="p">);</span>
+<span class="w">        </span><span class="n">teclado</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Ejecútalo varias veces: los contactos <strong>se conservan entre ejecuciones</strong>.</p>
+<h2 id="errores-tipicos">Errores típicos</h2>
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo:</strong></p>
+<ul>
+<li><strong><code>FileNotFoundException</code>:</strong> el nombre está mal escrito, o ejecutas el programa desde otra carpeta. Muestra <code>new File("datos.txt").getAbsolutePath()</code> para ver dónde lo busca realmente.</li>
+<li><strong>Sobrescribir sin querer:</strong> usar <code>new FileWriter("x.txt")</code> en vez de <code>new FileWriter("x.txt", true)</code>.</li>
+<li><strong>Leer con <code>nextInt()</code> un campo que no es un número:</strong> <code>InputMismatchException</code>. Si el fichero no es fiable, lee líneas y convierte dentro de un <code>try/catch</code>.</li>
+<li><strong>No cerrar el fichero:</strong> con <code>try-with-resources</code> ya no ocurre.</li>
+<li><strong>Tildes y <code>ñ</code> rotas:</strong> guarda y lee siempre en <strong>UTF-8</strong>, la codificación estándar de los ficheros de texto. Las versiones modernas de Java ya la usan por defecto.</li>
+</ul>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Los ficheros permiten que los datos <strong>sobrevivan</strong> al programa. Se accede de forma <strong>secuencial</strong>.</li>
+<li>Lectura: <code>Scanner</code> + <code>File</code>, con <code>hasNextLine()</code>/<code>nextLine()</code> o <code>hasNext()</code>/<code>next()</code>; escritura: <code>PrintWriter</code> + <code>FileWriter</code>.</li>
+<li>Abrir un fichero puede fallar: hay que tratar <code>FileNotFoundException</code> / <code>IOException</code> con <code>try/catch</code>.</li>
+<li><strong><code>try (recurso) { ... }</code></strong> (<code>try-with-resources</code>) cierra el fichero automáticamente.</li>
+<li>Escribir "desde cero" <strong>borra</strong> lo que hubiera; para <strong>añadir</strong>, <code>new FileWriter(nombre, true)</code>.</li>
+<li>Para formatos con separadores (CSV): lee la línea y trocéala con <code>split</code>.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios</h2>
+<p>En esta misma carpeta tienes <strong>11 ejercicios</strong> independientes (<code>Ejercicio01.java</code> … <code>Ejercicio11.java</code>), ordenados de menos a más difícil (★☆☆☆☆ a ★★★★★). Cada archivo trae su enunciado, ejemplos y una pista en un comentario, y un método vacío que tienes que completar.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> los métodos reciben la <strong>ruta</strong> del fichero como parámetro. Las pruebas crean ficheros temporales con el contenido que necesitan y después leen lo que ha escrito tu método, así que <strong>no tienes que crear ningún fichero a mano</strong> (puedes hacerlo para probar en la «zona libre»).</p>
+</blockquote>
+<p>Para comprobar tu trabajo, abre una terminal <strong>en esta carpeta</strong> y ejecuta:</p>
+<div class="codehilite"><pre><span></span><code>java<span class="w"> </span>Pruebas.java<span class="w">            </span><span class="c1"># prueba todos los ejercicios</span>
+java<span class="w"> </span>Pruebas.java<span class="w"> </span><span class="m">3</span><span class="w">          </span><span class="c1"># prueba solo el ejercicio 3, con todo el detalle</span>
+</code></pre></div>
+
+<p><code>Pruebas.java</code> compila y prueba cada ejercicio <strong>por separado</strong>: te muestra una tabla con ✔ (superado), ✘ (respuesta incorrecta), ○ (pendiente), <code>!</code> (no compila o se rompe) y ∞ (tarda demasiado: probablemente un bucle infinito), con un resumen final de tu progreso. Si un ejercicio falla, te dice <strong>qué valores ha probado</strong>, qué esperaba y qué ha obtenido.</p>
+<div class="pie"><a href="../../parte-1-fundamentos/13-errores-y-excepciones/teoria.html"><small>← Anterior</small>Tema 13: Errores y excepciones</a><a href="../../parte-1-fundamentos/15-depurar-y-probar/teoria.html"><small>Siguiente →</small>Tema 15: Depurar, probar y resolver problemas</a></div>
+</article></main>
+</body>
+</html>

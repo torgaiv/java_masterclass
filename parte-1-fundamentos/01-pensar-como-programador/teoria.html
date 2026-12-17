@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 1: Pensar como un programador · Programación en Java desde cero</title>
+<style>
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark){
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+
+
+:root{--bg:#fff;--fg:#1f2430;--muted:#5c6370;--accent:#c2410c;--line:#e5e7eb;--side:#faf7f2;
+--code-bg:#f6f8fa;--code-fg:#1f2430;--inline:#f1ece4;}
+@media (prefers-color-scheme: dark){:root{--bg:#16181d;--fg:#e6e6e6;--muted:#9aa3b2;--accent:#fb923c;
+--line:#2c313a;--side:#1b1e24;--code-bg:#1f2229;--code-fg:#e6e6e6;--inline:#2a2e37;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+display:flex;min-height:100vh}
+nav.lateral{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:1.2rem 1rem;
+position:sticky;top:0;height:100vh;overflow-y:auto;font-size:.9rem;line-height:1.4}
+nav.lateral h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .4rem}
+nav.lateral a{color:var(--fg);text-decoration:none;display:block;padding:.28rem .5rem;border-radius:6px}
+nav.lateral a:hover{background:var(--inline)}
+nav.lateral a.actual{background:var(--accent);color:#fff;font-weight:600}
+nav.lateral .sub a{font-size:.82rem;color:var(--muted);padding:.12rem .5rem .12rem 1.4rem}
+nav.lateral .inicio{font-weight:700;font-size:1rem;margin-bottom:.3rem}
+main{flex:1;min-width:0;padding:2.5rem 3rem 4rem}
+article{max-width:820px;margin:0 auto}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 1.4rem;border-bottom:3px solid var(--accent);padding-bottom:.5rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.18rem;margin:1.8rem 0 .5rem;color:var(--accent)}
+h4{margin:1.4rem 0 .4rem}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent)}
+code{font:.88em/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--inline);padding:.1em .35em;border-radius:4px}
+.codehilite{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;overflow-x:auto}
+.codehilite pre{margin:0;line-height:1.5}
+.codehilite code{background:none;padding:0;font-size:.88rem}
+table{border-collapse:collapse;margin:1.2rem 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+th{background:var(--side)}
+blockquote{margin:1.3rem 0;padding:.7rem 1.1rem;border-left:5px solid var(--muted);background:var(--side);border-radius:0 8px 8px 0}
+blockquote p{margin:.4rem 0}blockquote ul{margin:.3rem 0}
+blockquote.objetivos{border-color:#2563eb}
+blockquote.importante{border-color:#7c3aed}
+blockquote.consejo{border-color:#16a34a}
+blockquote.ojo{border-color:#dc2626}
+blockquote.ampliacion{border-color:#0891b2;border-style:dashed}
+blockquote.piensa{border-color:#d97706}
+details{margin:.5rem 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
+.pie{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.pie a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;max-width:48%}
+.pie a:hover{border-color:var(--accent)}
+.pie small{display:block;color:var(--muted)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1rem 0 2rem}
+.tarjeta{display:block;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--fg);background:var(--side)}
+.tarjeta:hover{border-color:var(--accent)}
+.tarjeta b{display:block;color:var(--accent)}
+.tarjeta span{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){body{display:block}nav.lateral{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+main{padding:1.5rem 1.1rem 3rem}}
+@media print{nav.lateral,.pie{display:none}main{padding:0}}
+
+</style>
+</head>
+<body>
+<nav class="lateral"><a class="inicio" href="../../index.html">📚 Programación en Java desde cero</a>
+<h2>Parte 1 · Fundamentos de programación</h2>
+<a class="actual" href="../../parte-1-fundamentos/01-pensar-como-programador/teoria.html">Tema 1: Pensar como un programador</a>
+<div class="sub">
+<a href="#programa-y-algoritmo">Programa y algoritmo</a>
+<a href="#las-fases-para-crear-un-programa">Las fases para crear un programa</a>
+<a href="#1-requerimientos-que-debe-hacer">1. Requerimientos: ¿qué debe hacer?</a>
+<a href="#2-diseno-como-lo-hago">2. Diseño: ¿cómo lo hago?</a>
+<a href="#3-ejecutar-a-mano-la-tabla-de-traza">3. Ejecutar a mano: la tabla de traza</a>
+<a href="#4-probar-los-casos-de-prueba">4. Probar: los casos de prueba</a>
+<a href="#5-metodologia-recomendada">5. Metodología recomendada</a>
+<a href="#resumen">Resumen</a>
+</div>
+<a href="../../parte-1-fundamentos/02-primer-programa/teoria.html">Tema 2: Tu primer programa en Java</a>
+<a href="../../parte-1-fundamentos/03-variables-y-tipos/teoria.html">Tema 3: Variables y tipos de datos</a>
+<a href="../../parte-1-fundamentos/04-operadores-y-expresiones/teoria.html">Tema 4: Operadores y expresiones</a>
+<a href="../../parte-1-fundamentos/05-entrada-y-salida/teoria.html">Tema 5: Entrada y salida de datos</a>
+<a href="../../parte-1-fundamentos/06-condicionales/teoria.html">Tema 6: Condicionales</a>
+<a href="../../parte-1-fundamentos/07-bucles/teoria.html">Tema 7: Bucles</a>
+<a href="../../parte-1-fundamentos/08-metodos/teoria.html">Tema 8: Métodos</a>
+<a href="../../parte-1-fundamentos/09-arrays/teoria.html">Tema 9: Arrays y matrices</a>
+<a href="../../parte-1-fundamentos/10-strings/teoria.html">Tema 10: Cadenas de texto (String)</a>
+<a href="../../parte-1-fundamentos/11-listas/teoria.html">Tema 11: Listas dinámicas (ArrayList)</a>
+<a href="../../parte-1-fundamentos/12-enumerados/teoria.html">Tema 12: Enumerados (enum)</a>
+<a href="../../parte-1-fundamentos/13-errores-y-excepciones/teoria.html">Tema 13: Errores y excepciones</a>
+<a href="../../parte-1-fundamentos/14-ficheros/teoria.html">Tema 14: Ficheros de texto</a>
+<a href="../../parte-1-fundamentos/15-depurar-y-probar/teoria.html">Tema 15: Depurar, probar y resolver problemas</a>
+<h2>Parte 2 · Programación orientada a objetos</h2>
+<a href="../../parte-2-poo/16-clases-y-objetos/teoria.html">Tema 16: Clases y objetos</a>
+<a href="../../parte-2-poo/17-encapsulacion-y-constructores/teoria.html">Tema 17: Encapsulación y constructores</a>
+<a href="../../parte-2-poo/18-static-y-metodos-de-objeto/teoria.html">Tema 18: Miembros static, toString y equals</a>
+<a href="../../parte-2-poo/19-relaciones-entre-clases/teoria.html">Tema 19: Relaciones entre clases</a>
+<a href="../../parte-2-poo/20-herencia/teoria.html">Tema 20: Herencia</a>
+<a href="../../parte-2-poo/21-polimorfismo-abstractas-interfaces/teoria.html">Tema 21: Polimorfismo, clases abstractas e interfaces</a>
+<a href="../../parte-2-poo/22-diseno-modular/teoria.html">Tema 22: Diseño modular y proyecto final</a>
+</nav>
+<main><article>
+<h1 id="tema-1-pensar-como-un-programador">Tema 1: Pensar como un programador</h1>
+<blockquote class="objetivos">
+<p><strong>🎯 En este tema aprenderás:</strong></p>
+<ul>
+<li>Qué es un programa y qué es un algoritmo.</li>
+<li>Las fases para construir un programa, de la idea a las pruebas.</li>
+<li>A escribir una solución en pseudocódigo antes de tocar el teclado.</li>
+<li>A "ejecutar a mano" un algoritmo con una tabla de traza.</li>
+<li>A pensar en casos de prueba, incluidos los que hacen fallar tu programa.</li>
+</ul>
+</blockquote>
+<p>Este tema no tiene casi código, y es <strong>el más importante del curso</strong>. Un programa no es más que una solución a un problema, escrita de forma que un ordenador pueda ejecutarla. Si no sabes resolver el problema, no hay lenguaje que te salve.</p>
+<h2 id="programa-y-algoritmo">Programa y algoritmo</h2>
+<p>Un <strong>algoritmo</strong> es una lista finita de pasos ordenados que resuelve un problema. Una receta de cocina es un algoritmo: ingredientes (datos de entrada), pasos (instrucciones) y un plato (resultado).</p>
+<p>Un <strong>programa</strong> es un algoritmo escrito en un <strong>lenguaje de programación</strong> (en nuestro caso, Java) para que lo ejecute el ordenador. El ordenador es muy rápido pero muy literal: hace <strong>exactamente</strong> lo que le dices, no lo que querías decir.</p>
+<blockquote class="importante">
+<p><strong>📌 Importante:</strong> programar es, sobre todo, <strong>pensar</strong>. Escribir el código es la parte fácil, y sale casi solo cuando el algoritmo está claro.</p>
+</blockquote>
+<h2 id="las-fases-para-crear-un-programa">Las fases para crear un programa</h2>
+<p>Antes de sentarte delante del ordenador hay que analizar el problema. Crear un programa implica estas fases:</p>
+<ol>
+<li><strong>Estudio de los requerimientos:</strong> ¿qué tiene que hacer exactamente el programa?</li>
+<li><strong>Diseño del algoritmo:</strong> ¿cómo lo va a hacer? (se puede hacer en papel).</li>
+<li><strong>Escritura del código fuente</strong> en el ordenador.</li>
+<li><strong>Corrección de errores</strong> que detecta Java antes de arrancar.</li>
+<li><strong>Ejecución</strong> del programa.</li>
+<li><strong>Pruebas</strong> con todos los casos posibles (o casi).</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>Requerimientos → Diseño → Código → Errores de compilación → Ejecución → Pruebas
+      ↑             ↑        ↑                                              │
+      └─────────────┴────────┴──────────────── si algo falla, volvemos ─────┘
+</code></pre></div>
+
+<p>No es un camino recto. Al ejecutar puedes darte cuenta de que el programa no hace lo que debía y tener que volver al diseño. Por eso conviene <strong>dedicar tiempo a las primeras fases</strong>: un buen diseño evita casi todos los problemas posteriores.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> el proceso de escribir, ejecutar y probar debe ser <strong>iterativo</strong>. Escribe unas pocas líneas (o un método), ejecútalas y comprueba que hacen lo esperado antes de seguir. No esperes a tener el programa entero escrito para probarlo: si hay muchos errores a la vez, es muy difícil localizarlos.</p>
+</blockquote>
+<h2 id="1-requerimientos-que-debe-hacer">1. Requerimientos: ¿qué debe hacer?</h2>
+<p>Los <strong>requerimientos</strong> son la lista de lo que tiene que hacer el programa. En problemas grandes se obtienen hablando con el cliente; en los pequeños (los tuyos) vienen en el enunciado, pero <strong>tienes que leerlos con cuidado y buscar lo que falta</strong>.</p>
+<p>Por ejemplo, para un videojuego sencillo de tipo "lanzar pájaros contra cerdos" los requerimientos podrían ser:</p>
+<ul>
+<li>Habrá varios niveles ordenados por dificultad.</li>
+<li>En cada nivel hay cerdos, pájaros y otros objetos que interactúan.</li>
+<li>El usuario lanza un pájaro con un tirachinas para acabar con los cerdos.</li>
+<li>Un cerdo se destruye si un pájaro o un objeto impacta contra él.</li>
+<li>Puede haber varios tipos de pájaros.</li>
+</ul>
+<p>Un ejemplo más pequeño, que usaremos en este tema: <strong>"un programa que calcule la media de tres notas"</strong>. Aparentemente es claro, pero hay preguntas que hacerse:</p>
+<ul>
+<li>¿Las notas son enteras o pueden tener decimales?</li>
+<li>¿Entre qué valores son válidas? ¿Qué hacemos si alguien escribe un 15 o un -3?</li>
+<li>¿Cómo se muestra el resultado? ¿Con cuántos decimales?</li>
+</ul>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> si un requerimiento es ambiguo, <strong>decide una respuesta y anótala</strong>. Un programa solo puede hacer lo que está definido.</p>
+</blockquote>
+<h2 id="2-diseno-como-lo-hago">2. Diseño: ¿cómo lo hago?</h2>
+<p>En la fase de diseño pensamos "cómo" lo vamos a resolver. Se hace mejor <strong>en papel</strong>, con tres preguntas:</p>
+<ol>
+<li><strong>¿Qué datos tengo?</strong> (entradas) Tres notas.</li>
+<li><strong>¿Qué quiero obtener?</strong> (salida) Su media.</li>
+<li><strong>¿Qué pasos llevan de unos a otros?</strong> (proceso) Sumar y dividir entre 3.</li>
+</ol>
+<h3 id="pseudocodigo">Pseudocódigo</h3>
+<p>El <strong>pseudocódigo</strong> es una forma de escribir el algoritmo con frases casi normales, sin preocuparnos de la sintaxis del lenguaje:</p>
+<div class="codehilite"><pre><span></span><code>ALGORITMO media de tres notas
+    LEER nota1, nota2, nota3
+    media ← (nota1 + nota2 + nota3) / 3
+    ESCRIBIR media
+FIN
+</code></pre></div>
+
+<p>Con una decisión (una condicional) sería:</p>
+<div class="codehilite"><pre><span></span><code>ALGORITMO aprobado o suspenso
+    LEER nota
+    SI nota &gt;= 5 ENTONCES
+        ESCRIBIR "Aprobado"
+    SI NO
+        ESCRIBIR "Suspenso"
+    FIN SI
+FIN
+</code></pre></div>
+
+<p>Y con una repetición (un bucle):</p>
+<div class="codehilite"><pre><span></span><code>ALGORITMO cuenta atrás
+    LEER n
+    MIENTRAS n &gt; 0 HACER
+        ESCRIBIR n
+        n ← n - 1
+    FIN MIENTRAS
+    ESCRIBIR "¡Despegue!"
+FIN
+</code></pre></div>
+
+<p>Toda la programación se construye con solo <strong>tres ingredientes</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Ingrediente</th>
+<th>Idea</th>
+<th>Lo veremos en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Secuencia</strong></td>
+<td>Hacer un paso detrás de otro</td>
+<td>Temas 2 al 5</td>
+</tr>
+<tr>
+<td><strong>Selección</strong></td>
+<td>Elegir un camino según una condición</td>
+<td>Tema 6</td>
+</tr>
+<tr>
+<td><strong>Repetición</strong></td>
+<td>Repetir pasos mientras algo se cumpla</td>
+<td>Tema 7</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diagrama-de-flujo">Diagrama de flujo</h3>
+<p>Otra forma de pensar un algoritmo es dibujarlo. Este es el de "aprobado o suspenso":</p>
+<div class="codehilite"><pre><span></span><code>                 ┌─────────┐
+                 │  INICIO │
+                 └────┬────┘
+                      ▼
+                ┌───────────┐
+                │ leer nota │
+                └─────┬─────┘
+                      ▼
+        ┌───────────────────────────┐
+        │        ¿nota &gt;= 5?        │
+        └─┬───────────────────────┬─┘
+       sí │                       │ no
+          ▼                       ▼
+   ┌─────────────┐         ┌─────────────┐
+   │  "Aprobado" │         │  "Suspenso" │
+   └──────┬──────┘         └──────┬──────┘
+          └───────────┬───────────┘
+                      ▼
+                   ┌─────┐
+                   │ FIN │
+                   └─────┘
+</code></pre></div>
+
+<h3 id="dividir-para-vencer">Dividir para vencer</h3>
+<p>Un problema grande se resuelve <strong>dividiéndolo en problemas más pequeños</strong>, y cada uno se resuelve por separado. Por ejemplo, un programa de "gestión de alumnos" se divide en: <em>leer los alumnos</em>, <em>calcular la media</em>, <em>mostrar el listado</em>, <em>guardar en fichero</em>... Más adelante, cada una de esas partes será un <strong>método</strong> (tema 8).</p>
+<p>La regla es que tu programa principal, al leerlo, <strong>se entienda como el índice de un libro</strong>:</p>
+<div class="codehilite"><pre><span></span><code>leer los datos
+SI los datos son correctos ENTONCES
+    procesar los datos
+    mostrar el resultado
+SI NO
+    mostrar un error
+</code></pre></div>
+
+<h2 id="3-ejecutar-a-mano-la-tabla-de-traza">3. Ejecutar a mano: la tabla de traza</h2>
+<p>Antes de escribir código, <strong>comprueba tu algoritmo con un ejemplo concreto</strong>, ejecutándolo a mano y apuntando cómo cambia cada variable. Esto se llama <strong>traza</strong>.</p>
+<p>Probemos la cuenta atrás con <code>n = 3</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Instrucción</th>
+<th><code>n</code></th>
+<th>Salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>LEER n</code></td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>n &gt; 0</code> → sí; <code>ESCRIBIR n</code></td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>n ← n - 1</code></td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>n &gt; 0</code> → sí; <code>ESCRIBIR n</code></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>n ← n - 1</code></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>n &gt; 0</code> → sí; <code>ESCRIBIR n</code></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>n ← n - 1</code></td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>n &gt; 0</code> → no; sale del bucle</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>ESCRIBIR "¡Despegue!"</code></td>
+<td>0</td>
+<td>¡Despegue!</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="piensa">
+<p><strong>🧠 Piensa:</strong> ¿qué pasaría con la cuenta atrás si el usuario escribe <code>n = -2</code>? ¿Y si escribe <code>n = 0</code>?</p>
+<p><em>Respuesta:</em> en ambos casos la condición <code>n &gt; 0</code> es falsa desde el principio: no se escribe ningún número y solo aparece "¡Despegue!". ¿Es lo que queremos? Esa pregunta es la base de las pruebas.</p>
+</blockquote>
+<h2 id="4-probar-los-casos-de-prueba">4. Probar: los casos de prueba</h2>
+<p>Cuando el programa funciona con el ejemplo "normal", todavía no has terminado. Hay que pensar <strong>qué casos pueden darse</strong> y comprobar que el programa responde bien en todos. Una buena lista de casos incluye:</p>
+<ul>
+<li><strong>Casos normales:</strong> los valores habituales.</li>
+<li><strong>Casos límite:</strong> los valores justo en la frontera (en "aprobado o suspenso": 4,99, 5 y 5,01).</li>
+<li><strong>Casos extremos:</strong> vacío, cero, el mayor o menor valor posible.</li>
+<li><strong>Casos inválidos:</strong> lo que <em>no</em> debería llegar pero llegará (un número negativo, una letra donde se espera un número).</li>
+</ul>
+<p>Veamos un ejemplo clásico. Queremos dividir dos números enteros. Un primer intento, en pseudocódigo, sería:</p>
+<div class="codehilite"><pre><span></span><code>resultado ← a / b
+</code></pre></div>
+
+<p>Para probarlo hacemos una tabla de casos:</p>
+<table>
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+<th>Resultado esperado</th>
+<th>¿Funciona?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2</td>
+<td>3,5</td>
+<td>❓ Cuidado: en muchos lenguajes la división de dos enteros descarta los decimales (lo veremos en el tema 4).</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>3</td>
+<td>-2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>¿?</td>
+<td>❌ <strong>No se puede dividir entre cero.</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Gracias a los casos límite hemos descubierto <strong>dos errores</strong> antes de escribir una sola línea de código: los decimales y la división entre cero. Una versión correcta del algoritmo comprueba el caso especial:</p>
+<div class="codehilite"><pre><span></span><code>SI b = 0 ENTONCES
+    ESCRIBIR "Error: no se puede dividir entre cero"
+SI NO
+    resultado ← a / b
+    ESCRIBIR resultado
+FIN SI
+</code></pre></div>
+
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo:</strong> el ordenador no se queja de un programa que <em>funciona pero resuelve otra cosa</em>. Los errores de lógica solo los detectas tú probando con casos pensados a propósito para romperlo.</p>
+</blockquote>
+<h2 id="5-metodologia-recomendada">5. Metodología recomendada</h2>
+<p>Un resumen de consejos que te ahorrarán muchas horas:</p>
+<ul>
+<li><strong>Estudia el problema</strong> con detenimiento antes de buscar una solución.</li>
+<li><strong>Diseña el algoritmo en papel.</strong> El papel y el lápiz son dos de las principales herramientas de un ingeniero.</li>
+<li>Haz <strong>muchos métodos con poco código</strong> (unas 30 líneas como máximo cada uno).</li>
+<li><strong>Evita el código repetido</strong>: si copias y pegas un trozo de código, necesitas un método.</li>
+<li>El programa principal (<code>main</code>) debe leerse <strong>como el índice de un libro</strong>.</li>
+<li><strong>Escribe y prueba por partes</strong>; no esperes a tener todo el programa para empezar a probar.</li>
+<li>Cuando algo falle, <strong>no cambies cosas al azar</strong>: entiende primero por qué falla (lo veremos en el tema 15).</li>
+</ul>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Un <strong>algoritmo</strong> es una lista de pasos que resuelve un problema; un <strong>programa</strong> es un algoritmo escrito en un lenguaje.</li>
+<li>Las fases son: requerimientos, diseño, código, corrección de errores, ejecución y pruebas, y se repiten en bucle.</li>
+<li>Se piensa con <strong>pseudocódigo</strong>, diagramas de flujo y <strong>trazas</strong> antes de escribir código.</li>
+<li>Todo algoritmo se construye con <strong>secuencia, selección y repetición</strong>.</li>
+<li>Probar es pensar en <strong>casos normales, límite, extremos e inválidos</strong>.</li>
+</ul>
+<div class="pie"><span></span><a href="../../parte-1-fundamentos/02-primer-programa/teoria.html"><small>Siguiente →</small>Tema 2: Tu primer programa en Java</a></div>
+</article></main>
+</body>
+</html>

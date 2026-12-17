@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 16: Clases y objetos · Programación en Java desde cero</title>
+<style>
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark){
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+
+
+:root{--bg:#fff;--fg:#1f2430;--muted:#5c6370;--accent:#c2410c;--line:#e5e7eb;--side:#faf7f2;
+--code-bg:#f6f8fa;--code-fg:#1f2430;--inline:#f1ece4;}
+@media (prefers-color-scheme: dark){:root{--bg:#16181d;--fg:#e6e6e6;--muted:#9aa3b2;--accent:#fb923c;
+--line:#2c313a;--side:#1b1e24;--code-bg:#1f2229;--code-fg:#e6e6e6;--inline:#2a2e37;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+display:flex;min-height:100vh}
+nav.lateral{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:1.2rem 1rem;
+position:sticky;top:0;height:100vh;overflow-y:auto;font-size:.9rem;line-height:1.4}
+nav.lateral h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .4rem}
+nav.lateral a{color:var(--fg);text-decoration:none;display:block;padding:.28rem .5rem;border-radius:6px}
+nav.lateral a:hover{background:var(--inline)}
+nav.lateral a.actual{background:var(--accent);color:#fff;font-weight:600}
+nav.lateral .sub a{font-size:.82rem;color:var(--muted);padding:.12rem .5rem .12rem 1.4rem}
+nav.lateral .inicio{font-weight:700;font-size:1rem;margin-bottom:.3rem}
+main{flex:1;min-width:0;padding:2.5rem 3rem 4rem}
+article{max-width:820px;margin:0 auto}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 1.4rem;border-bottom:3px solid var(--accent);padding-bottom:.5rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.18rem;margin:1.8rem 0 .5rem;color:var(--accent)}
+h4{margin:1.4rem 0 .4rem}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent)}
+code{font:.88em/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--inline);padding:.1em .35em;border-radius:4px}
+.codehilite{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;overflow-x:auto}
+.codehilite pre{margin:0;line-height:1.5}
+.codehilite code{background:none;padding:0;font-size:.88rem}
+table{border-collapse:collapse;margin:1.2rem 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+th{background:var(--side)}
+blockquote{margin:1.3rem 0;padding:.7rem 1.1rem;border-left:5px solid var(--muted);background:var(--side);border-radius:0 8px 8px 0}
+blockquote p{margin:.4rem 0}blockquote ul{margin:.3rem 0}
+blockquote.objetivos{border-color:#2563eb}
+blockquote.importante{border-color:#7c3aed}
+blockquote.consejo{border-color:#16a34a}
+blockquote.ojo{border-color:#dc2626}
+blockquote.ampliacion{border-color:#0891b2;border-style:dashed}
+blockquote.piensa{border-color:#d97706}
+details{margin:.5rem 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
+.pie{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.pie a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;max-width:48%}
+.pie a:hover{border-color:var(--accent)}
+.pie small{display:block;color:var(--muted)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1rem 0 2rem}
+.tarjeta{display:block;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--fg);background:var(--side)}
+.tarjeta:hover{border-color:var(--accent)}
+.tarjeta b{display:block;color:var(--accent)}
+.tarjeta span{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){body{display:block}nav.lateral{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+main{padding:1.5rem 1.1rem 3rem}}
+@media print{nav.lateral,.pie{display:none}main{padding:0}}
+
+</style>
+</head>
+<body>
+<nav class="lateral"><a class="inicio" href="../../index.html">📚 Programación en Java desde cero</a>
+<h2>Parte 1 · Fundamentos de programación</h2>
+<a href="../../parte-1-fundamentos/01-pensar-como-programador/teoria.html">Tema 1: Pensar como un programador</a>
+<a href="../../parte-1-fundamentos/02-primer-programa/teoria.html">Tema 2: Tu primer programa en Java</a>
+<a href="../../parte-1-fundamentos/03-variables-y-tipos/teoria.html">Tema 3: Variables y tipos de datos</a>
+<a href="../../parte-1-fundamentos/04-operadores-y-expresiones/teoria.html">Tema 4: Operadores y expresiones</a>
+<a href="../../parte-1-fundamentos/05-entrada-y-salida/teoria.html">Tema 5: Entrada y salida de datos</a>
+<a href="../../parte-1-fundamentos/06-condicionales/teoria.html">Tema 6: Condicionales</a>
+<a href="../../parte-1-fundamentos/07-bucles/teoria.html">Tema 7: Bucles</a>
+<a href="../../parte-1-fundamentos/08-metodos/teoria.html">Tema 8: Métodos</a>
+<a href="../../parte-1-fundamentos/09-arrays/teoria.html">Tema 9: Arrays y matrices</a>
+<a href="../../parte-1-fundamentos/10-strings/teoria.html">Tema 10: Cadenas de texto (String)</a>
+<a href="../../parte-1-fundamentos/11-listas/teoria.html">Tema 11: Listas dinámicas (ArrayList)</a>
+<a href="../../parte-1-fundamentos/12-enumerados/teoria.html">Tema 12: Enumerados (enum)</a>
+<a href="../../parte-1-fundamentos/13-errores-y-excepciones/teoria.html">Tema 13: Errores y excepciones</a>
+<a href="../../parte-1-fundamentos/14-ficheros/teoria.html">Tema 14: Ficheros de texto</a>
+<a href="../../parte-1-fundamentos/15-depurar-y-probar/teoria.html">Tema 15: Depurar, probar y resolver problemas</a>
+<h2>Parte 2 · Programación orientada a objetos</h2>
+<a class="actual" href="../../parte-2-poo/16-clases-y-objetos/teoria.html">Tema 16: Clases y objetos</a>
+<div class="sub">
+<a href="#dos-formas-de-organizar-un-programa">Dos formas de organizar un programa</a>
+<a href="#clase-y-objeto">Clase y objeto</a>
+<a href="#del-registro-a-la-clase">Del registro a la clase</a>
+<a href="#objetos-con-comportamiento-metodos-de-instancia">Objetos con comportamiento: métodos de instancia</a>
+<a href="#referencias-que-hay-realmente-en-la-variable">Referencias: qué hay realmente en la variable</a>
+<a href="#colecciones-de-objetos">Colecciones de objetos</a>
+<a href="#representar-una-clase-uml">Representar una clase: UML</a>
+<a href="#resumen">Resumen</a>
+<a href="#ejercicios">Ejercicios</a>
+</div>
+<a href="../../parte-2-poo/17-encapsulacion-y-constructores/teoria.html">Tema 17: Encapsulación y constructores</a>
+<a href="../../parte-2-poo/18-static-y-metodos-de-objeto/teoria.html">Tema 18: Miembros static, toString y equals</a>
+<a href="../../parte-2-poo/19-relaciones-entre-clases/teoria.html">Tema 19: Relaciones entre clases</a>
+<a href="../../parte-2-poo/20-herencia/teoria.html">Tema 20: Herencia</a>
+<a href="../../parte-2-poo/21-polimorfismo-abstractas-interfaces/teoria.html">Tema 21: Polimorfismo, clases abstractas e interfaces</a>
+<a href="../../parte-2-poo/22-diseno-modular/teoria.html">Tema 22: Diseño modular y proyecto final</a>
+</nav>
+<main><article>
+<h1 id="tema-16-clases-y-objetos">Tema 16: Clases y objetos</h1>
+<blockquote class="objetivos">
+<p><strong>🎯 En este tema aprenderás:</strong></p>
+<ul>
+<li>Qué es el paradigma orientado a objetos y por qué se usa.</li>
+<li>La diferencia entre <strong>clase</strong> y <strong>objeto</strong>.</li>
+<li>A crear tus propias clases con <strong>atributos</strong> y <strong>métodos</strong>.</li>
+<li>A crear objetos con <code>new</code> y a entender las <strong>referencias</strong> y <code>null</code>.</li>
+<li>A representar una clase con un diagrama UML.</li>
+</ul>
+</blockquote>
+<p>¡Empieza la Parte 2! Ya sabes programar con variables, condicionales, bucles, métodos, arrays y ficheros. Ahora vamos a organizar el código de una forma que permite crear programas grandes sin perderse: la <strong>programación orientada a objetos</strong> (POO).</p>
+<h2 id="dos-formas-de-organizar-un-programa">Dos formas de organizar un programa</h2>
+<p><strong>Paradigma procedimental</strong> (el que has usado hasta ahora): un programa es una <strong>colección de métodos</strong> que se llaman unos a otros. Los datos y los métodos que los manipulan están <strong>separados</strong>.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// El dato (un array) y los métodos (ordenar, sumar...) van por separado</span>
+<span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">notas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sumar</span><span class="p">(</span><span class="n">notas</span><span class="p">);</span>
+</code></pre></div>
+
+<p><strong>Paradigma orientado a objetos:</strong> un programa es una <strong>colección de objetos</strong> que se comunican entre sí. Cada objeto <strong>junta en una misma pieza sus datos y los métodos que los manejan</strong>.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// El objeto lleva sus datos y sabe hacer cosas con ellos</span>
+<span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">notas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">notas</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">cuantas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notas</span><span class="p">.</span><span class="na">size</span><span class="p">();</span>
+</code></pre></div>
+
+<p>De hecho, <strong>ya has estado usando objetos</strong> sin llamarles así: <code>String</code>, <code>Scanner</code>, <code>ArrayList</code>, <code>File</code>... Todos son <strong>clases</strong>, y las variables que creaste con ellas son <strong>objetos</strong>. Ahora aprenderás a crear los tuyos.</p>
+<h2 id="clase-y-objeto">Clase y objeto</h2>
+<p>Una <strong>clase</strong> es <strong>el molde</strong> (o plano): define <strong>qué características</strong> (datos) y <strong>qué comportamientos</strong> (métodos) tendrán todos los objetos de ese tipo. Un <strong>objeto</strong> (o <strong>instancia</strong>) es <strong>una pieza concreta fabricada con ese molde</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Clase (el molde)</th>
+<th>Objetos (las piezas)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Coche</code></td>
+<td>mi coche rojo, el coche azul de mi vecino</td>
+</tr>
+<tr>
+<td><code>Alumno</code></td>
+<td>Ana (dni 123, nota 8,5), Luis (dni 456, nota 6)</td>
+</tr>
+<tr>
+<td><code>String</code></td>
+<td><code>"hola"</code>, <code>"adiós"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Todos los objetos de una clase tienen <strong>los mismos atributos y métodos</strong>, pero <strong>valores distintos</strong> en sus atributos.</p>
+<ul>
+<li><strong>Atributos</strong> (o <em>campos</em>): las <strong>variables</strong> que guarda cada objeto. Son sus datos y definen su <strong>estado</strong>.</li>
+<li><strong>Métodos</strong>: las <strong>acciones</strong> que sabe hacer. Son su <strong>comportamiento</strong>.</li>
+</ul>
+<h3 id="abstraccion-decidir-que-importa">Abstracción: decidir qué importa</h3>
+<p>Al diseñar una clase hay que decidir <strong>qué datos y comportamientos son relevantes</strong> para tu programa y <strong>descartar el resto</strong>. Esto se llama <strong>abstracción</strong>. La altura de un contribuyente no es importante para una aplicación de gestión de impuestos, pero sí puede serlo en una aplicación de dietética. No se modela "la realidad", sino <strong>lo que necesita tu programa</strong>.</p>
+<h2 id="del-registro-a-la-clase">Del registro a la clase</h2>
+<p>Un <strong>registro</strong> (en otros lenguajes, <code>struct</code>) agrupa datos de distintos tipos. En Java, la forma más sencilla de lograrlo es una clase con solo atributos:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Registro.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Registro</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Alumno</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">();</span><span class="w">       </span><span class="c1">// crea un objeto Alumno</span>
+
+<span class="w">        </span><span class="n">a</span><span class="p">.</span><span class="na">dni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">123133</span><span class="p">;</span><span class="w">                </span><span class="c1">// accedemos a los atributos con el punto</span>
+<span class="w">        </span><span class="n">a</span><span class="p">.</span><span class="na">nota</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7.5</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ana"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a</span><span class="p">.</span><span class="na">turno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" tiene un "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">nota</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Alumno</span><span class="w"> </span><span class="p">{</span><span class="w">          </span><span class="c1">// la clase: el molde</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">dni</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">nota</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">turno</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Puntos clave:</p>
+<ul>
+<li><strong><code>class Alumno { ... }</code></strong> define la clase. Su nombre va en <code>UpperCamelCase</code> (mayúscula inicial).</li>
+<li>Dentro, los <strong>atributos</strong> se declaran como variables normales.</li>
+<li><strong><code>new Alumno()</code></strong> crea un objeto nuevo a partir del molde. Cada <code>new</code> fabrica un objeto distinto.</li>
+<li>Se accede a los atributos con <strong><code>objeto.atributo</code></strong>.</li>
+</ul>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> por ahora ponemos varias clases en el mismo archivo para simplificar. En proyectos reales (tema 22), <strong>cada clase va en su propio archivo</strong> con su mismo nombre (<code>Alumno.java</code>).</p>
+</blockquote>
+<p>Una de las ventajas de agrupar datos: en lugar de pasar a un método cuatro parámetros sueltos (<code>int dni, double nota, String nombre, int turno</code>), pasas <strong>un solo objeto</strong> <code>Alumno</code>.</p>
+<h2 id="objetos-con-comportamiento-metodos-de-instancia">Objetos con comportamiento: métodos de instancia</h2>
+<p>Una clase <strong>también contiene métodos</strong>. Un método dentro de una clase puede usar <strong>directamente los atributos del objeto</strong> sobre el que se llama, sin pasárselos como parámetros. Fíjate en que <strong>no llevan <code>static</code></strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Rectangulos.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Rectangulos</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Rect</span><span class="w"> </span><span class="n">r1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Rect</span><span class="p">();</span>
+<span class="w">        </span><span class="n">r1</span><span class="p">.</span><span class="na">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">        </span><span class="n">r1</span><span class="p">.</span><span class="na">y1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="w">        </span><span class="n">r1</span><span class="p">.</span><span class="na">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">;</span>
+<span class="w">        </span><span class="n">r1</span><span class="p">.</span><span class="na">y2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Rect</span><span class="w"> </span><span class="n">r2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Rect</span><span class="p">();</span>
+<span class="w">        </span><span class="n">r2</span><span class="p">.</span><span class="na">x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">r2</span><span class="p">.</span><span class="na">y1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">r2</span><span class="p">.</span><span class="na">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">        </span><span class="n">r2</span><span class="p">.</span><span class="na">y2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Área de r1: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r1</span><span class="p">.</span><span class="na">area</span><span class="p">());</span><span class="w">     </span><span class="c1">// 900</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Área de r2: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r2</span><span class="p">.</span><span class="na">area</span><span class="p">());</span><span class="w">     </span><span class="c1">// 20</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Rect</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">y1</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">y2</span><span class="p">;</span><span class="w">           </span><span class="c1">// esquina superior izquierda e inferior derecha</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">base</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">altura</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">area</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">base</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">altura</span><span class="p">();</span><span class="w">       </span><span class="c1">// un método puede llamar a otros de su clase</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Cada objeto <strong>usa sus propios datos</strong>: <code>r1.area()</code> calcula con los atributos de <code>r1</code>; <code>r2.area()</code>, con los de <code>r2</code>.</p>
+<blockquote class="importante">
+<p><strong>📌 Importante:</strong> <code>static</code> significa "pertenece a la clase" y no se necesita ningún objeto. Sin <code>static</code>, el método <strong>pertenece a cada objeto</strong> y solo se puede llamar a través de uno (<code>r1.area()</code>). Verás la diferencia a fondo en el tema 18.</p>
+</blockquote>
+<h2 id="referencias-que-hay-realmente-en-la-variable">Referencias: qué hay realmente en la variable</h2>
+<p>Aquí hay una idea fundamental. Una variable de tipo <strong>primitivo</strong> (<code>int</code>, <code>double</code>...) <strong>contiene el valor</strong>. Una variable de tipo <strong>clase</strong> (<code>Alumno</code>, <code>String</code>, <code>int[]</code>...) <strong>no contiene el objeto: contiene una <em>referencia</em> hacia él</strong> (algo parecido a una dirección, o al mando a distancia de una tele).</p>
+<div class="codehilite"><pre><span></span><code> int x = 5;                      Alumno a = new Alumno();
+
+ x ┌───┐                         a ┌───────┐        ┌──────────────┐
+   │ 5 │                           │  ●────┼──────▶ │ nombre: "Ana"│
+   └───┘                           └───────┘        │ nota:   7.5  │
+ (el valor)                      (la referencia)    └──────────────┘
+                                                     (el objeto, en otro lugar)
+</code></pre></div>
+
+<p>Consecuencia directa: <strong>asignar una variable-objeto a otra copia la referencia, no el objeto</strong>. Los dos nombres apuntan al <strong>mismo</strong> objeto:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Referencias.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Referencias</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Alumno</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ana"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Alumno</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                  </span><span class="c1">// NO crea otro alumno: b apunta al mismo objeto</span>
+<span class="w">        </span><span class="n">b</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Beatriz"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">nombre</span><span class="p">);</span><span class="w">  </span><span class="c1">// Beatriz  ← ¡a también cambió!</span>
+
+<span class="w">        </span><span class="n">Alumno</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">();</span><span class="w">       </span><span class="c1">// este SÍ es un objeto distinto</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Carlos"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">nombre</span><span class="p">);</span><span class="w">  </span><span class="c1">// Beatriz</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Alumno</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code> a ──┐
+     ├──▶ [ nombre: "Beatriz" ]       c ───▶ [ nombre: "Carlos" ]
+ b ──┘
+</code></pre></div>
+
+<p>Es lo mismo que ya viste con los arrays en el tema 9. Y también explica por qué <strong><code>==</code> compara referencias</strong> (¿son <em>el mismo</em> objeto?) y no el contenido, tal como te pasaba con los <code>String</code>.</p>
+<h3 id="null-ninguna-referencia"><code>null</code>: ninguna referencia</h3>
+<p>Una variable de tipo clase puede <strong>no apuntar a ningún objeto</strong>; entonces vale <code>null</code>. Si intentas usar algo de un objeto <code>null</code>, el programa se rompe con la famosa <strong><code>NullPointerException</code></strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Alumno</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">                  </span><span class="c1">// no apunta a nada</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">nombre</span><span class="p">);</span><span class="w">     </span><span class="c1">// NullPointerException: no hay objeto del que leer "nombre"</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                  </span><span class="c1">// la comprobación habitual</span>
+<span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">nombre</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Los atributos de un objeto recién creado <strong>no contienen basura</strong>: Java los inicializa solos con <code>0</code>, <code>0.0</code>, <code>false</code> o <code>null</code> según su tipo. Por eso, en un <code>Alumno</code> recién creado, <code>nombre</code> vale <code>null</code> hasta que se le asigne algo.</p>
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo:</strong> <code>NullPointerException</code> es el error número uno en Java. Casi siempre significa "esta variable no apunta a ningún objeto: olvidé el <code>new</code>, o algo devolvió <code>null</code>".</p>
+</blockquote>
+<h2 id="colecciones-de-objetos">Colecciones de objetos</h2>
+<p>Al agrupar datos en objetos, las colecciones del tema 9 y 11 se vuelven mucho más potentes:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ListaAlumnos.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ListaAlumnos</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Alumno</span><span class="o">&gt;</span><span class="w"> </span><span class="n">clase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Alumno</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">Alumno</span><span class="w"> </span><span class="n">a1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ana"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">nota</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">8.5</span><span class="p">;</span>
+<span class="w">        </span><span class="n">clase</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">a1</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">Alumno</span><span class="w"> </span><span class="n">a2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Luis"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">nota</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">clase</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">a2</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">suma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Alumno</span><span class="w"> </span><span class="n">alumno</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">clase</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">suma</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">alumno</span><span class="p">.</span><span class="na">nota</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Media de la clase: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">suma</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">clase</span><span class="p">.</span><span class="na">size</span><span class="p">());</span><span class="w">   </span><span class="c1">// 6.25</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Alumno</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">nota</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo con los arrays de objetos:</strong> <code>Alumno[] clase = new Alumno[30];</code> crea 30 <strong>huecos vacíos</strong> (todos <code>null</code>), <strong>no</strong> 30 alumnos. Hay que crear cada objeto con <code>new</code> antes de usarlo, o te encuentras un <code>NullPointerException</code>.</p>
+</blockquote>
+<h2 id="representar-una-clase-uml">Representar una clase: UML</h2>
+<p><strong>UML</strong> es un lenguaje gráfico para dibujar el diseño de un programa antes de escribirlo. Una clase se dibuja como una caja de tres partes: <strong>nombre</strong>, <strong>atributos</strong> y <strong>métodos</strong>.</p>
+<div class="codehilite"><pre><span></span><code>┌─────────────────────┐
+│         Rect        │   ← nombre de la clase
+├─────────────────────┤
+│ x1: int             │   ← atributos (nombre: tipo)
+│ y1: int             │
+│ x2: int             │
+│ y2: int             │
+├─────────────────────┤
+│ base(): int         │   ← métodos (nombre(parámetros): retorno)
+│ altura(): int       │
+│ area(): int         │
+└─────────────────────┘
+</code></pre></div>
+
+<p>Pensar y dibujar las clases <strong>antes</strong> de programar es la fase de <strong>diseño</strong> del tema 1 aplicada a la POO. Una técnica sencilla para empezar: los <strong>sustantivos</strong> del enunciado suelen ser clases o atributos, y los <strong>verbos</strong>, métodos.</p>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>La POO organiza el programa en <strong>objetos</strong> que juntan <strong>datos (atributos)</strong> y <strong>comportamiento (métodos)</strong>.</li>
+<li>Una <strong>clase</strong> es el molde; un <strong>objeto</strong> (instancia) es una pieza creada con <code>new</code>.</li>
+<li>Se accede a atributos y métodos con <strong><code>objeto.nombre</code></strong>.</li>
+<li>Las variables de tipo clase guardan <strong>referencias</strong>: <code>b = a</code> hace que ambas apunten al <strong>mismo</strong> objeto.</li>
+<li><code>null</code> significa "sin objeto"; usarlo provoca <code>NullPointerException</code>.</li>
+<li>La <strong>abstracción</strong> consiste en modelar solo lo relevante para tu programa.</li>
+<li><strong>UML</strong> dibuja las clases como cajas de nombre, atributos y métodos.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios</h2>
+<p>En esta misma carpeta tienes <strong>11 ejercicios</strong> independientes (<code>Ejercicio01.java</code> … <code>Ejercicio11.java</code>), ordenados de menos a más difícil (★☆☆☆☆ a ★★★★★). Cada archivo trae su enunciado, ejemplos y una pista en un comentario, y un hueco donde escribir tu código.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> a partir de este tema <strong>escribes clases enteras</strong>. En cada archivo encontrarás un hueco marcado con <code>TODO</code> (a veces con alguna clase ya escrita para que la uses). Las pruebas buscan tus clases, atributos y métodos <strong>por su nombre exacto</strong>: respeta mayúsculas y minúsculas tal y como pide el enunciado.</p>
+</blockquote>
+<p>Para comprobar tu trabajo, abre una terminal <strong>en esta carpeta</strong> y ejecuta:</p>
+<div class="codehilite"><pre><span></span><code>java<span class="w"> </span>Pruebas.java<span class="w">            </span><span class="c1"># prueba todos los ejercicios</span>
+java<span class="w"> </span>Pruebas.java<span class="w"> </span><span class="m">3</span><span class="w">          </span><span class="c1"># prueba solo el ejercicio 3, con todo el detalle</span>
+</code></pre></div>
+
+<p><code>Pruebas.java</code> compila y prueba cada ejercicio <strong>por separado</strong>: te muestra una tabla con ✔ (superado), ✘ (respuesta incorrecta), ○ (pendiente), <code>!</code> (no compila o se rompe) y ∞ (tarda demasiado: probablemente un bucle infinito), con un resumen final de tu progreso. Si un ejercicio falla, te dice <strong>qué valores ha probado</strong>, qué esperaba y qué ha obtenido.</p>
+<div class="pie"><a href="../../parte-1-fundamentos/15-depurar-y-probar/teoria.html"><small>← Anterior</small>Tema 15: Depurar, probar y resolver problemas</a><a href="../../parte-2-poo/17-encapsulacion-y-constructores/teoria.html"><small>Siguiente →</small>Tema 17: Encapsulación y constructores</a></div>
+</article></main>
+</body>
+</html>

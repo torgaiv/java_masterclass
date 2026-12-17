@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 3: Variables y tipos de datos · Programación en Java desde cero</title>
+<style>
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark){
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+
+
+:root{--bg:#fff;--fg:#1f2430;--muted:#5c6370;--accent:#c2410c;--line:#e5e7eb;--side:#faf7f2;
+--code-bg:#f6f8fa;--code-fg:#1f2430;--inline:#f1ece4;}
+@media (prefers-color-scheme: dark){:root{--bg:#16181d;--fg:#e6e6e6;--muted:#9aa3b2;--accent:#fb923c;
+--line:#2c313a;--side:#1b1e24;--code-bg:#1f2229;--code-fg:#e6e6e6;--inline:#2a2e37;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+display:flex;min-height:100vh}
+nav.lateral{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:1.2rem 1rem;
+position:sticky;top:0;height:100vh;overflow-y:auto;font-size:.9rem;line-height:1.4}
+nav.lateral h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .4rem}
+nav.lateral a{color:var(--fg);text-decoration:none;display:block;padding:.28rem .5rem;border-radius:6px}
+nav.lateral a:hover{background:var(--inline)}
+nav.lateral a.actual{background:var(--accent);color:#fff;font-weight:600}
+nav.lateral .sub a{font-size:.82rem;color:var(--muted);padding:.12rem .5rem .12rem 1.4rem}
+nav.lateral .inicio{font-weight:700;font-size:1rem;margin-bottom:.3rem}
+main{flex:1;min-width:0;padding:2.5rem 3rem 4rem}
+article{max-width:820px;margin:0 auto}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 1.4rem;border-bottom:3px solid var(--accent);padding-bottom:.5rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.18rem;margin:1.8rem 0 .5rem;color:var(--accent)}
+h4{margin:1.4rem 0 .4rem}
+p,li{overflow-wrap:break-word}
+a{color:var(--accent)}
+code{font:.88em/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--inline);padding:.1em .35em;border-radius:4px}
+.codehilite{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;overflow-x:auto}
+.codehilite pre{margin:0;line-height:1.5}
+.codehilite code{background:none;padding:0;font-size:.88rem}
+table{border-collapse:collapse;margin:1.2rem 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+th{background:var(--side)}
+blockquote{margin:1.3rem 0;padding:.7rem 1.1rem;border-left:5px solid var(--muted);background:var(--side);border-radius:0 8px 8px 0}
+blockquote p{margin:.4rem 0}blockquote ul{margin:.3rem 0}
+blockquote.objetivos{border-color:#2563eb}
+blockquote.importante{border-color:#7c3aed}
+blockquote.consejo{border-color:#16a34a}
+blockquote.ojo{border-color:#dc2626}
+blockquote.ampliacion{border-color:#0891b2;border-style:dashed}
+blockquote.piensa{border-color:#d97706}
+details{margin:.5rem 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
+.pie{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.pie a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;max-width:48%}
+.pie a:hover{border-color:var(--accent)}
+.pie small{display:block;color:var(--muted)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1rem 0 2rem}
+.tarjeta{display:block;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--fg);background:var(--side)}
+.tarjeta:hover{border-color:var(--accent)}
+.tarjeta b{display:block;color:var(--accent)}
+.tarjeta span{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){body{display:block}nav.lateral{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+main{padding:1.5rem 1.1rem 3rem}}
+@media print{nav.lateral,.pie{display:none}main{padding:0}}
+
+</style>
+</head>
+<body>
+<nav class="lateral"><a class="inicio" href="../../index.html">📚 Programación en Java desde cero</a>
+<h2>Parte 1 · Fundamentos de programación</h2>
+<a href="../../parte-1-fundamentos/01-pensar-como-programador/teoria.html">Tema 1: Pensar como un programador</a>
+<a href="../../parte-1-fundamentos/02-primer-programa/teoria.html">Tema 2: Tu primer programa en Java</a>
+<a class="actual" href="../../parte-1-fundamentos/03-variables-y-tipos/teoria.html">Tema 3: Variables y tipos de datos</a>
+<div class="sub">
+<a href="#que-es-una-variable">Qué es una variable</a>
+<a href="#los-tipos-de-datos-primitivos">Los tipos de datos primitivos</a>
+<a href="#identificadores-los-nombres">Identificadores: los nombres</a>
+<a href="#constantes">Constantes</a>
+<a href="#ambito-de-una-variable">Ámbito de una variable</a>
+<a href="#conversion-entre-tipos">Conversión entre tipos</a>
+<a href="#resumen">Resumen</a>
+<a href="#ejercicios">Ejercicios</a>
+</div>
+<a href="../../parte-1-fundamentos/04-operadores-y-expresiones/teoria.html">Tema 4: Operadores y expresiones</a>
+<a href="../../parte-1-fundamentos/05-entrada-y-salida/teoria.html">Tema 5: Entrada y salida de datos</a>
+<a href="../../parte-1-fundamentos/06-condicionales/teoria.html">Tema 6: Condicionales</a>
+<a href="../../parte-1-fundamentos/07-bucles/teoria.html">Tema 7: Bucles</a>
+<a href="../../parte-1-fundamentos/08-metodos/teoria.html">Tema 8: Métodos</a>
+<a href="../../parte-1-fundamentos/09-arrays/teoria.html">Tema 9: Arrays y matrices</a>
+<a href="../../parte-1-fundamentos/10-strings/teoria.html">Tema 10: Cadenas de texto (String)</a>
+<a href="../../parte-1-fundamentos/11-listas/teoria.html">Tema 11: Listas dinámicas (ArrayList)</a>
+<a href="../../parte-1-fundamentos/12-enumerados/teoria.html">Tema 12: Enumerados (enum)</a>
+<a href="../../parte-1-fundamentos/13-errores-y-excepciones/teoria.html">Tema 13: Errores y excepciones</a>
+<a href="../../parte-1-fundamentos/14-ficheros/teoria.html">Tema 14: Ficheros de texto</a>
+<a href="../../parte-1-fundamentos/15-depurar-y-probar/teoria.html">Tema 15: Depurar, probar y resolver problemas</a>
+<h2>Parte 2 · Programación orientada a objetos</h2>
+<a href="../../parte-2-poo/16-clases-y-objetos/teoria.html">Tema 16: Clases y objetos</a>
+<a href="../../parte-2-poo/17-encapsulacion-y-constructores/teoria.html">Tema 17: Encapsulación y constructores</a>
+<a href="../../parte-2-poo/18-static-y-metodos-de-objeto/teoria.html">Tema 18: Miembros static, toString y equals</a>
+<a href="../../parte-2-poo/19-relaciones-entre-clases/teoria.html">Tema 19: Relaciones entre clases</a>
+<a href="../../parte-2-poo/20-herencia/teoria.html">Tema 20: Herencia</a>
+<a href="../../parte-2-poo/21-polimorfismo-abstractas-interfaces/teoria.html">Tema 21: Polimorfismo, clases abstractas e interfaces</a>
+<a href="../../parte-2-poo/22-diseno-modular/teoria.html">Tema 22: Diseño modular y proyecto final</a>
+</nav>
+<main><article>
+<h1 id="tema-3-variables-y-tipos-de-datos">Tema 3: Variables y tipos de datos</h1>
+<blockquote class="objetivos">
+<p><strong>🎯 En este tema aprenderás:</strong></p>
+<ul>
+<li>Qué es una variable y cómo declararla, inicializarla y modificarla.</li>
+<li>Los tipos de datos básicos de Java y cuándo usar cada uno.</li>
+<li>A elegir buenos nombres (identificadores).</li>
+<li>A crear constantes con <code>final</code>.</li>
+<li>Qué es el ámbito de una variable.</li>
+<li>A convertir valores de un tipo a otro (casting).</li>
+</ul>
+</blockquote>
+<h2 id="que-es-una-variable">Qué es una variable</h2>
+<p>Una <strong>variable</strong> es un espacio de la memoria al que le ponemos un nombre para guardar un valor que <strong>puede cambiar</strong> mientras el programa se ejecuta. Piensa en una caja con una etiqueta:</p>
+<div class="codehilite"><pre><span></span><code>  ┌──────────────┐
+  │      25      │   ← valor
+  └──────────────┘
+       edad         ← nombre
+        int         ← tipo: qué puede guardar la caja
+</code></pre></div>
+
+<p>Java es un lenguaje de <strong>tipado estático</strong>: cada variable tiene un <strong>tipo</strong> que se declara al crearla y que <strong>no cambia nunca</strong>. Una caja para números enteros no puede guardar texto.</p>
+<h3 id="declarar-inicializar-y-modificar">Declarar, inicializar y modificar</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Variables.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Variables</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">edad</span><span class="p">;</span><span class="w">                </span><span class="c1">// 1. Declaración: reservamos la caja</span>
+<span class="w">        </span><span class="n">edad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span><span class="w">               </span><span class="c1">// 2. Asignación: metemos un valor</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">numeroAlumnos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span><span class="w">  </span><span class="c1">// Declaración + inicialización en una línea</span>
+
+<span class="w">        </span><span class="n">numeroAlumnos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">31</span><span class="p">;</span><span class="w">      </span><span class="c1">// El valor cambia (el tipo, no)</span>
+<span class="w">        </span><span class="n">numeroAlumnos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">numeroAlumnos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// Ahora vale 32</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">edad</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">numeroAlumnos</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote class="importante">
+<p><strong>📌 Importante:</strong> el signo <code>=</code> <strong>no significa "es igual a"</strong>, sino <strong>"guarda en"</strong>. <code>numeroAlumnos = numeroAlumnos + 1;</code> se lee: "calcula <code>numeroAlumnos + 1</code> y guarda el resultado en <code>numeroAlumnos</code>".</p>
+</blockquote>
+<p>En Java, <strong>es obligatorio dar valor a una variable antes de usarla</strong>; si no, el programa no compila:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">   </span><span class="c1">// ERROR de compilación: variable i might not have been initialized</span>
+</code></pre></div>
+
+<p>Aun así, <strong>inicializa siempre tus variables</strong> al declararlas. Es la costumbre más sana.</p>
+<h2 id="los-tipos-de-datos-primitivos">Los tipos de datos primitivos</h2>
+<p>Estos son los tipos básicos (llamados <strong>primitivos</strong>) de Java:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué guarda</th>
+<th>Tamaño</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>Número entero</td>
+<td>32 bits</td>
+<td><code>int edad = 25;</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>Número real (con decimales)</td>
+<td>64 bits</td>
+<td><code>double precio = 9.99;</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>Verdadero o falso</td>
+<td>1 bit lógico</td>
+<td><code>boolean activo = true;</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><strong>Un</strong> carácter</td>
+<td>16 bits</td>
+<td><code>char letra = 'a';</code></td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>Entero muy grande</td>
+<td>64 bits</td>
+<td><code>long poblacion = 8000000000L;</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>Real de menor precisión</td>
+<td>32 bits</td>
+<td><code>float pi = 3.14f;</code></td>
+</tr>
+<tr>
+<td><code>byte</code> / <code>short</code></td>
+<td>Enteros pequeños</td>
+<td>8 / 16 bits</td>
+<td>rara vez se usan</td>
+</tr>
+</tbody>
+</table>
+<p>Para empezar, <strong>necesitas casi siempre solo cuatro: <code>int</code>, <code>double</code>, <code>boolean</code> y <code>char</code></strong>, más el tipo <code>String</code> para texto.</p>
+<p>Un <code>int</code> puede guardar valores entre <strong>-2.147.483.648 y 2.147.483.647</strong>. Si necesitas más, usa <code>long</code>. A diferencia de otros lenguajes, en Java <strong>no existe <code>unsigned</code></strong>: todos los enteros pueden ser negativos.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> usa <code>double</code> para números con decimales (precios, medias, alturas). <code>float</code> ofrece menos precisión y no aporta nada al empezar.</p>
+</blockquote>
+<h3 id="el-tipo-string-texto">El tipo <code>String</code> (texto)</h3>
+<p>El texto no es un tipo primitivo sino un tipo "especial" que se escribe con <strong>mayúscula</strong>: <code>String</code>. Se escribe entre <strong>comillas dobles</strong>, y se pueden unir con <code>+</code> (concatenar):</p>
+<div class="codehilite"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ana"</span><span class="p">;</span>
+<span class="n">String</span><span class="w"> </span><span class="n">saludo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hola, "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"!"</span><span class="p">;</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">saludo</span><span class="p">);</span><span class="w">          </span><span class="c1">// Hola, Ana!</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Edad: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">25</span><span class="p">);</span><span class="w">   </span><span class="c1">// Edad: 25</span>
+</code></pre></div>
+
+<p>Recuerda la diferencia entre comillas:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">char</span><span class="w"> </span><span class="n">letra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'a'</span><span class="p">;</span><span class="w">          </span><span class="c1">// comillas SIMPLES: un solo carácter</span>
+<span class="n">String</span><span class="w"> </span><span class="n">palabra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"a"</span><span class="p">;</span><span class="w">      </span><span class="c1">// comillas DOBLES: texto (aunque sea de una letra)</span>
+</code></pre></div>
+
+<p>En el tema 10 verás todo lo que se puede hacer con un <code>String</code>.</p>
+<h2 id="identificadores-los-nombres">Identificadores: los nombres</h2>
+<p>Un <strong>identificador</strong> es el nombre que damos a una variable, constante o método. Los eliges tú, y deben cumplir unas reglas (el programa no compila si no las cumples) y unas convenciones (todo el mundo las sigue).</p>
+<p><strong>Reglas:</strong></p>
+<ul>
+<li>Pueden contener letras, números y el guion bajo <code>_</code>, pero <strong>no pueden empezar por un número</strong>.</li>
+<li>No pueden ser <strong>palabras reservadas</strong> de Java (<code>int</code>, <code>class</code>, <code>for</code>, <code>new</code>, <code>if</code>, <code>while</code>, <code>static</code>...).</li>
+<li>Distinguen mayúsculas de minúsculas: <code>edad</code> y <code>Edad</code> son dos nombres distintos.</li>
+</ul>
+<p><strong>Convenciones:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Estilo</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variables y métodos</td>
+<td><code>lowerCamelCase</code>: empieza en minúscula; cada palabra nueva con mayúscula</td>
+<td><code>numeroAlumnos</code>, <code>calcularMedia</code></td>
+</tr>
+<tr>
+<td>Constantes</td>
+<td><code>MAYUSCULAS_CON_GUION_BAJO</code></td>
+<td><code>MAX_ALUMNOS</code>, <code>PI</code></td>
+</tr>
+<tr>
+<td>Clases</td>
+<td><code>UpperCamelCase</code>: empieza en mayúscula</td>
+<td><code>Hola</code>, <code>CuentaBancaria</code></td>
+</tr>
+<tr>
+<td>Contadores de bucle</td>
+<td><code>i</code>, <code>j</code>, <code>k</code></td>
+<td><code>for (int i = 0; ...)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Y sobre todo, los nombres deben ser <strong>significativos</strong>: tienen que decir para qué sirve la variable.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Buenos nombres</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">numeroAlumnos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">precioFinal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">19.99</span><span class="p">;</span>
+
+<span class="c1">// Malos nombres</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">                </span><span class="c1">// una letra no dice nada</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">contador1</span><span class="p">,</span><span class="w"> </span><span class="n">contador2</span><span class="p">;</span><span class="w">         </span><span class="c1">// mejor i, j</span>
+<span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">OCHO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w">               </span><span class="c1">// nunca llames a una constante por su valor</span>
+</code></pre></div>
+
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> dentro de un año tú serás "otro programador" que lee tu código. Un nombre largo y claro (<code>totalDeVentasDelMes</code>) es mejor que uno corto y misterioso (<code>tdvm</code>).</p>
+</blockquote>
+<h2 id="constantes">Constantes</h2>
+<p>Una <strong>constante</strong> es como una variable, pero <strong>su valor no puede cambiar</strong> una vez asignado. Se declara con la palabra <code>final</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Constantes.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Constantes</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MAX_ALUMNOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.141592</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">DESPEDIDA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ADIOS"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">MAX_ALUMNOS</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// MAX_ALUMNOS = 700;    // ERROR: cannot assign a value to final variable</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Los valores escritos directamente en el código (<code>255</code>, <code>"Valor correcto"</code>, <code>3.14</code>) se llaman <strong>literales</strong>. Si el mismo literal se repite o puede cambiar en el futuro, <strong>dale nombre con una constante</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Sin constante: ¿qué es 255? Si cambia, hay que buscarlo en todo el código</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">255</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Valor correcto"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// Con constante: se entiende y se cambia en un único sitio</span>
+<span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MAX_VALOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MAX_VALOR</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Valor correcto"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote class="importante">
+<p><strong>📌 Importante:</strong> declara como constante <em>siempre que puedas</em> cualquier valor que pudieras querer cambiar en una versión futura (un máximo, un mensaje de error, un IVA...). Tu código será más legible y más fácil de mantener.</p>
+</blockquote>
+<p>Tipos de literales:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td><code>123</code>, <code>-4</code>, <code>1_000_000</code> (los <code>_</code> solo ayudan a leer)</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td><code>8000000000L</code> (necesita la <code>L</code> final)</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td><code>123.0</code>, <code>-0.4</code>, <code>1.23e-12</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td><code>3.14f</code> (necesita la <code>f</code> final)</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><code>'a'</code>, <code>'1'</code>, <code>';'</code>, <code>'\''</code>, <code>'\n'</code></td>
+</tr>
+<tr>
+<td><code>String</code></td>
+<td><code>"hola"</code>, <code>""</code>, <code>"doble: \""</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ambito-de-una-variable">Ámbito de una variable</h2>
+<p>Toda variable tiene un <strong>ámbito</strong>: la zona del código donde existe y se puede usar. Empieza donde se declara y <strong>termina cuando se cierra el bloque <code>{ }</code></strong> que la contiene.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span><span class="w">          </span><span class="c1">// j nace aquí</span>
+<span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">j</span><span class="p">);</span>
+<span class="p">}</span><span class="w">                         </span><span class="c1">// j "muere" aquí</span>
+
+<span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">                   </span><span class="c1">// ERROR: j no existe fuera del bloque</span>
+</code></pre></div>
+
+<p>Lo mismo en un bucle:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Hola mundo"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">                    </span><span class="c1">// ERROR: i solo existía dentro del for</span>
+</code></pre></div>
+
+<p>En Java <strong>no se puede declarar otra variable con el mismo nombre dentro de un ámbito en el que ya existe una</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">numCajas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">numCajas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w">   </span><span class="c1">// ERROR: ya existe una variable numCajas</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="no-existen-las-variables-globales">No existen las variables globales</h3>
+<p>En algunos lenguajes se pueden declarar variables fuera de cualquier función, accesibles desde todo el programa (<strong>variables globales</strong>). En Java no hay variables globales (más adelante verás los atributos de las clases) y es <strong>bueno que sea así</strong>: provocan efectos colaterales muy difíciles de seguir. En el tema 8 veremos un ejemplo de lo que ocurre cuando varias partes del programa comparten una variable.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> declara cada variable <strong>lo más cerca posible de donde la vas a usar</strong> y con el ámbito más pequeño posible.</p>
+</blockquote>
+<h2 id="conversion-entre-tipos">Conversión entre tipos</h2>
+<p>A veces hay que convertir un valor de un tipo a otro.</p>
+<h3 id="conversion-implicita-automatica">Conversión implícita (automática)</h3>
+<p>Java la hace solo cuando <strong>no se puede perder información</strong>: del tipo "pequeño" al "grande".</p>
+<div class="codehilite"><pre><span></span><code>byte → short → int → long → float → double
+              ↑
+            char
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'A'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">           </span><span class="c1">// 'A' vale 65 → num vale 67</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">           </span><span class="c1">// el entero 5 se convierte en 5.0</span>
+<span class="kt">long</span><span class="w"> </span><span class="n">grande</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w">           </span><span class="c1">// int → long</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span><span class="w">          </span><span class="c1">// 3 se convierte a 3.0 antes de sumar: 3.5</span>
+</code></pre></div>
+
+<h3 id="conversion-explicita-casting">Conversión explícita (casting)</h3>
+<p>Cuando se <strong>puede perder información</strong> (por ejemplo, de <code>double</code> a <code>int</code>, que descarta los decimales), Java <strong>no lo hace solo</strong>: tienes que pedirlo poniendo el tipo destino entre paréntesis. Esto se llama <em>casting</em>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Casting.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Casting</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.99</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">enteroPi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="n">pi</span><span class="p">;</span><span class="w">            </span><span class="c1">// 3: se descarta la parte decimal, NO se redondea</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">enteroPi</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">letra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="sc">'A'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">      </span><span class="c1">// 'C'</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">letra</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// int x = pi;                      // ERROR: possible lossy conversion from double to int</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote class="ojo">
+<p><strong>⚠️ Ojo:</strong> <code>(int) 3.99</code> vale <code>3</code>, no <code>4</code>. El casting <strong>trunca</strong>. Para redondear usa <code>Math.round</code> (tema 4).</p>
+</blockquote>
+<h3 id="valores-que-no-se-mezclan">Valores que no se mezclan</h3>
+<ul>
+<li>Un <code>boolean</code> <strong>nunca</strong> se convierte a número ni al revés: <code>int c = true;</code> o <code>boolean b = 77212;</code> no compilan. En Java no existe la idea de "distinto de cero es verdadero".</li>
+<li>Un <code>String</code> no se convierte automáticamente a número. Para eso se usa <code>Integer.parseInt("25")</code> (tema 10).</li>
+</ul>
+<h3 id="desbordamiento-overflow">Desbordamiento (overflow)</h3>
+<p>Si un valor se sale del rango del tipo, <strong>Java no avisa</strong>: da la vuelta.</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">maximo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2147483647</span><span class="p">;</span><span class="w">      </span><span class="c1">// el mayor int posible</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">maximo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// -2147483648 (¡negativo!)</span>
+</code></pre></div>
+
+<p>Si trabajas con números grandes, usa <code>long</code>.</p>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Una <strong>variable</strong> tiene un <strong>tipo</strong>, un <strong>nombre</strong> y un <strong>valor</strong>; el tipo no cambia.</li>
+<li>Los tipos básicos son <code>int</code>, <code>double</code>, <code>boolean</code>, <code>char</code>, además de <code>String</code> para texto.</li>
+<li><code>=</code> significa "guarda en", no "igual".</li>
+<li>Usa nombres significativos en <code>lowerCamelCase</code>, y <code>MAYUSCULAS</code> para las constantes.</li>
+<li><code>final</code> crea constantes; evita los "números mágicos" y los textos repetidos.</li>
+<li>El <strong>ámbito</strong> de una variable llega hasta el cierre de su bloque <code>{ }</code>.</li>
+<li>Un <strong>cast</strong> <code>(int)</code> es necesario cuando se puede perder información, y <strong>trunca</strong> en vez de redondear.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios</h2>
+<p>En esta misma carpeta tienes <strong>13 ejercicios</strong> independientes (<code>Ejercicio01.java</code> … <code>Ejercicio13.java</code>), ordenados de menos a más difícil (★☆☆☆☆ a ★★★★★). Cada archivo trae su enunciado, ejemplos y una pista en un comentario, y un método vacío que tienes que completar.</p>
+<blockquote class="consejo">
+<p><strong>💡 Consejo:</strong> todavía no hemos estudiado los métodos (tema 8). Por ahora basta con saber que <strong>los datos que necesitas llegan en los parámetros</strong> del método y que <code>return</code> <strong>devuelve la respuesta</strong>. Tú solo escribes el código dentro, en el hueco marcado con <code>TODO</code>.</p>
+</blockquote>
+<p>Para comprobar tu trabajo, abre una terminal <strong>en esta carpeta</strong> y ejecuta:</p>
+<div class="codehilite"><pre><span></span><code>java<span class="w"> </span>Pruebas.java<span class="w">            </span><span class="c1"># prueba todos los ejercicios</span>
+java<span class="w"> </span>Pruebas.java<span class="w"> </span><span class="m">3</span><span class="w">          </span><span class="c1"># prueba solo el ejercicio 3, con todo el detalle</span>
+</code></pre></div>
+
+<p><code>Pruebas.java</code> compila y prueba cada ejercicio <strong>por separado</strong>: te muestra una tabla con ✔ (superado), ✘ (respuesta incorrecta), ○ (pendiente), <code>!</code> (no compila o se rompe) y ∞ (tarda demasiado: probablemente un bucle infinito), con un resumen final de tu progreso. Si un ejercicio falla, te dice <strong>qué valores ha probado</strong>, qué esperaba y qué ha obtenido.</p>
+<div class="pie"><a href="../../parte-1-fundamentos/02-primer-programa/teoria.html"><small>← Anterior</small>Tema 2: Tu primer programa en Java</a><a href="../../parte-1-fundamentos/04-operadores-y-expresiones/teoria.html"><small>Siguiente →</small>Tema 4: Operadores y expresiones</a></div>
+</article></main>
+</body>
+</html>
